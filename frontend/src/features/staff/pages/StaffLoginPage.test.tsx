@@ -23,6 +23,7 @@ function renderStaffLogin() {
         <Routes>
           <Route path="/staff/login" element={<StaffLoginPage />} />
           <Route path="/staff/dashboard" element={<div>Dashboard Staff</div>} />
+          <Route path="/guru/dashboard" element={<div>Dashboard Guru</div>} />
           <Route path="/admin/dashboard" element={<div>Dashboard Admin</div>} />
         </Routes>
       </MemoryRouter>
@@ -111,7 +112,7 @@ describe('StaffLoginPage', () => {
     expect(localStorage.getItem('auth_session_hint')).toBe('1');
   });
 
-  it('mengarahkan akun guru ke /admin/dashboard', async () => {
+  it('mengarahkan akun guru ke /guru/dashboard', async () => {
     api.post.mockResolvedValueOnce({
       data: {
         data: {
@@ -143,7 +144,7 @@ describe('StaffLoginPage', () => {
     await user.click(screen.getByRole('button', { name: /Masuk sekarang/i }));
 
     await waitFor(() => {
-      expect(screen.getByText('Dashboard Admin')).toBeInTheDocument();
+      expect(screen.getByText('Dashboard Guru')).toBeInTheDocument();
     });
   });
 });

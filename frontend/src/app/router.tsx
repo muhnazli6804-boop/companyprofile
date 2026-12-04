@@ -49,6 +49,8 @@ const TeacherSuccessPage = lazy(() => import('@/features/teacher-application/pag
 // Applicant Account / Status Pages
 const ApplicationListPage = lazy(() => import('@/features/student-application/pages/ApplicationListPage'));
 const ApplicationStatusPage = lazy(() => import('@/features/student-application/pages/ApplicationStatusPage'));
+const ApplicantProfilePage = lazy(() => import('@/features/account/pages/ApplicantProfilePage'));
+const ApplicantChangePasswordPage = lazy(() => import('@/features/account/pages/ApplicantChangePasswordPage'));
 
 // Lazy-loaded Admin Pages
 const AdminDashboardPage = lazy(() => import('@/features/admin/dashboard/pages/DashboardAdminPage'));
@@ -68,7 +70,6 @@ const AdminUsersPage = lazy(() => import('@/features/admin/users-roles/pages/Use
 const AdminLogsPage = lazy(() => import('@/features/admin/activity-logs/pages/ActivityLogsPage'));
 
 // Lazy-loaded Staff / Guru Pages
-const StaffLoginPage = lazy(() => import('@/features/staff/pages/StaffLoginPage'));
 const StaffForgotPasswordPage = lazy(() => import('@/features/staff/pages/StaffForgotPasswordPage'));
 const StaffResetPasswordPage = lazy(() => import('@/features/staff/pages/StaffResetPasswordPage'));
 const StaffDashboardPage = lazy(() => import('@/features/staff/pages/StaffDashboardPage'));
@@ -88,6 +89,67 @@ const SuspenseWrapper = ({ children }: { children: React.ReactNode }) => (
     {children}
   </Suspense>
 );
+
+const adminWorkspaceChildren = [
+  { index: true, element: <Navigate to="dashboard" replace /> },
+  {
+    element: <RequirePermission permission="dashboard.view" />,
+    children: [{ path: 'dashboard', element: <SuspenseWrapper><AdminDashboardPage /></SuspenseWrapper> }],
+  },
+  {
+    element: <RequirePermission permission="applications.view" />,
+    children: [
+      { path: 'pendaftaran-siswa', element: <SuspenseWrapper><AdminStudentAppsPage /></SuspenseWrapper> },
+      { path: 'pendaftaran-siswa/:id', element: <SuspenseWrapper><AdminStudentAppDetailPage /></SuspenseWrapper> },
+      { path: 'lamaran-guru', element: <SuspenseWrapper><AdminTeacherAppsPage /></SuspenseWrapper> },
+      { path: 'lamaran-guru/:id', element: <SuspenseWrapper><AdminTeacherAppDetailPage /></SuspenseWrapper> },
+    ],
+  },
+  {
+    element: <RequirePermission permission="periods.manage" />,
+    children: [{ path: 'periode', element: <SuspenseWrapper><AdminPeriodsPage /></SuspenseWrapper> }],
+  },
+  {
+    element: <RequirePermission permission="units.manage" />,
+    children: [{ path: 'unit-pendidikan', element: <SuspenseWrapper><AdminUnitsPage /></SuspenseWrapper> }],
+  },
+  {
+    element: <RequirePermission permission="requirements.manage" />,
+    children: [{ path: 'syarat-dokumen', element: <SuspenseWrapper><AdminRequirementsPage /></SuspenseWrapper> }],
+  },
+  {
+    element: <RequirePermission permission="vacancies.manage" />,
+    children: [{ path: 'lowongan-guru', element: <SuspenseWrapper><AdminVacanciesPage /></SuspenseWrapper> }],
+  },
+  {
+    element: <RequirePermission permission="content.manage" />,
+    children: [
+      { path: 'cms', element: <SuspenseWrapper><AdminCmsPage /></SuspenseWrapper> },
+      { path: 'pengaturan', element: <Navigate to="../cms?tab=identity" replace /> },
+      { path: 'settings', element: <Navigate to="../cms?tab=identity" replace /> },
+    ],
+  },
+  {
+    element: <RequirePermission permission="messages.manage" />,
+    children: [{ path: 'pesan-kontak', element: <SuspenseWrapper><AdminMessagesPage /></SuspenseWrapper> }],
+  },
+  {
+    element: <RequirePermission permission="applications.export" />,
+    children: [{ path: 'laporan', element: <SuspenseWrapper><AdminReportsPage /></SuspenseWrapper> }],
+  },
+  {
+    element: <RequirePermission permission="finance.view" />,
+    children: [{ path: 'keuangan', element: <SuspenseWrapper><AdminFinancePage /></SuspenseWrapper> }],
+  },
+  {
+    element: <RequirePermission permission="users.manage" />,
+    children: [{ path: 'pengguna', element: <SuspenseWrapper><AdminUsersPage /></SuspenseWrapper> }],
+  },
+  {
+    element: <RequirePermission permission="logs.view" />,
+    children: [{ path: 'log-aktivitas', element: <SuspenseWrapper><AdminLogsPage /></SuspenseWrapper> }],
+  },
+];
 
 export const router = createBrowserRouter([
   // 1. Public & Main Layout Routes
@@ -118,8 +180,8 @@ export const router = createBrowserRouter([
       { path: 'lupa-kata-sandi', element: <SuspenseWrapper><ForgotPasswordPage /></SuspenseWrapper> },
       { path: 'verifikasi-email', element: <SuspenseWrapper><VerifyEmailPage /></SuspenseWrapper> },
 
-      // Rute Masuk / Autentikasi Staff & Guru (dibungkus PublicLayout agar seragam)
-      { path: 'staff/login', element: <SuspenseWrapper><StaffLoginPage /></SuspenseWrapper> },
+      // Redirect rute login staff ke rute masuk terpadu
+      { path: 'staff/login', element: <Navigate to="/masuk" replace /> },
       { path: 'staff/lupa-password', element: <SuspenseWrapper><StaffForgotPasswordPage /></SuspenseWrapper> },
       { path: 'staff/reset-password', element: <SuspenseWrapper><StaffResetPasswordPage /></SuspenseWrapper> },
 
@@ -155,6 +217,8 @@ export const router = createBrowserRouter([
         element: <RequireAuth />,
         children: [
           { index: true, element: <Navigate to="pendaftaran" replace /> },
+          { path: 'profil', element: <SuspenseWrapper><ApplicantProfilePage /></SuspenseWrapper> },
+          { path: 'ubah-password', element: <SuspenseWrapper><ApplicantChangePasswordPage /></SuspenseWrapper> },
           { path: 'pendaftaran', element: <SuspenseWrapper><ApplicationListPage /></SuspenseWrapper> },
           { path: 'pendaftaran/murid/:id', element: <SuspenseWrapper><ApplicationStatusPage /></SuspenseWrapper> },
           { path: 'pendaftaran/guru/:id', element: <SuspenseWrapper><ApplicationStatusPage /></SuspenseWrapper> },
@@ -194,66 +258,19 @@ export const router = createBrowserRouter([
     children: [
       {
         element: <AdminLayout />,
-        children: [
-          { index: true, element: <Navigate to="dashboard" replace /> },
-          {
-            element: <RequirePermission permission="dashboard.view" />,
-            children: [{ path: 'dashboard', element: <SuspenseWrapper><AdminDashboardPage /></SuspenseWrapper> }],
-          },
-          {
-            element: <RequirePermission permission="applications.view" />,
-            children: [
-              { path: 'pendaftaran-siswa', element: <SuspenseWrapper><AdminStudentAppsPage /></SuspenseWrapper> },
-              { path: 'pendaftaran-siswa/:id', element: <SuspenseWrapper><AdminStudentAppDetailPage /></SuspenseWrapper> },
-              { path: 'lamaran-guru', element: <SuspenseWrapper><AdminTeacherAppsPage /></SuspenseWrapper> },
-              { path: 'lamaran-guru/:id', element: <SuspenseWrapper><AdminTeacherAppDetailPage /></SuspenseWrapper> },
-            ],
-          },
-          {
-            element: <RequirePermission permission="periods.manage" />,
-            children: [{ path: 'periode', element: <SuspenseWrapper><AdminPeriodsPage /></SuspenseWrapper> }],
-          },
-          {
-            element: <RequirePermission permission="units.manage" />,
-            children: [{ path: 'unit-pendidikan', element: <SuspenseWrapper><AdminUnitsPage /></SuspenseWrapper> }],
-          },
-          {
-            element: <RequirePermission permission="requirements.manage" />,
-            children: [{ path: 'syarat-dokumen', element: <SuspenseWrapper><AdminRequirementsPage /></SuspenseWrapper> }],
-          },
-          {
-            element: <RequirePermission permission="vacancies.manage" />,
-            children: [{ path: 'lowongan-guru', element: <SuspenseWrapper><AdminVacanciesPage /></SuspenseWrapper> }],
-          },
-          {
-            element: <RequirePermission permission="content.manage" />,
-            children: [
-              { path: 'cms', element: <SuspenseWrapper><AdminCmsPage /></SuspenseWrapper> },
-              { path: 'pengaturan', element: <Navigate to="/admin/cms?tab=identity" replace /> },
-              { path: 'settings', element: <Navigate to="/admin/cms?tab=identity" replace /> },
-            ],
-          },
-          {
-            element: <RequirePermission permission="messages.manage" />,
-            children: [{ path: 'pesan-kontak', element: <SuspenseWrapper><AdminMessagesPage /></SuspenseWrapper> }],
-          },
-          {
-            element: <RequirePermission permission="applications.export" />,
-            children: [{ path: 'laporan', element: <SuspenseWrapper><AdminReportsPage /></SuspenseWrapper> }],
-          },
-          {
-            element: <RequirePermission permission="finance.view" />,
-            children: [{ path: 'keuangan', element: <SuspenseWrapper><AdminFinancePage /></SuspenseWrapper> }],
-          },
-          {
-            element: <RequirePermission permission="users.manage" />,
-            children: [{ path: 'pengguna', element: <SuspenseWrapper><AdminUsersPage /></SuspenseWrapper> }],
-          },
-          {
-            element: <RequirePermission permission="logs.view" />,
-            children: [{ path: 'log-aktivitas', element: <SuspenseWrapper><AdminLogsPage /></SuspenseWrapper> }],
-          },
-        ],
+        children: adminWorkspaceChildren,
+      },
+    ],
+  },
+
+  // 3b. Guru Routes (Protected)
+  {
+    path: 'guru',
+    element: <RequireAdmin />,
+    children: [
+      {
+        element: <AdminLayout />,
+        children: adminWorkspaceChildren,
       },
     ],
   },

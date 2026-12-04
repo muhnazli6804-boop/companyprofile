@@ -10,6 +10,12 @@ export const hasPermission = (user: Access, permission: string): boolean =>
 
 export const isSuperAdmin = (user: Access): boolean => user?.roles?.includes('super_admin') ?? false;
 
+export const isGuruOnly = (user: Access): boolean =>
+  Boolean(user?.roles?.includes('guru') && !user?.roles?.includes('staff') && !user?.roles?.includes('super_admin'));
+
+export const isStaffOnly = (user: Access): boolean =>
+  Boolean(user?.roles?.includes('staff') && !user?.roles?.includes('super_admin'));
+
 const ROLE_LABELS: Record<string, string> = {
   super_admin: 'Super Admin',
   admin_registration: 'Admin Pendaftaran',

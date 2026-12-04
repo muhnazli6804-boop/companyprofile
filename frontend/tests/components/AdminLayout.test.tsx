@@ -34,6 +34,9 @@ function renderAt(path: string, queryClient = new QueryClient({ defaultOptions: 
           <Route path="/admin" element={<AdminLayout />}>
             <Route path="*" element={<h1>Isi Halaman</h1>} />
           </Route>
+          <Route path="/guru" element={<AdminLayout />}>
+            <Route path="*" element={<h1>Isi Halaman</h1>} />
+          </Route>
           <Route path="/masuk" element={<div>Halaman Masuk</div>} />
         </Routes>
       </MemoryRouter>
@@ -190,6 +193,18 @@ describe('AdminLayout — menu dan header', () => {
       '/admin/periode', '/admin/syarat-dokumen', '/admin/lowongan-guru',
     ]);
     expect(within(sidebar()).queryByRole('list', { name: 'Sistem' })).not.toBeInTheDocument();
+  });
+
+  it('guru: seluruh tautan menu menggunakan prefix /guru/*', async () => {
+    me(['guru'], ['dashboard.view', 'content.manage', 'messages.manage', 'logs.view']);
+    renderAt('/guru/dashboard');
+
+    expect(await menuHrefs()).toEqual([
+      '/guru/dashboard',
+      '/guru/cms',
+      '/guru/pesan-kontak',
+      '/guru/log-aktivitas',
+    ]);
   });
 
   it('Keuangan hanya muncul untuk finance.view', async () => {

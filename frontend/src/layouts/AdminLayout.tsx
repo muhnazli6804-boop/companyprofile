@@ -64,43 +64,44 @@ const NAV_GROUPS: { label: string; items: { to: string; label: string; icon: Luc
 ];
 
 const getActiveMenuTitle = (pathname: string, isGuru: boolean, isSuperAdmin: boolean = false): string => {
-  if (pathname === '/admin/dashboard' || pathname.startsWith('/admin/dashboard')) {
+  const normalized = pathname.replace(/^\/guru(?=\/|$)/, '/admin');
+  if (normalized === '/admin/dashboard' || normalized.startsWith('/admin/dashboard')) {
     return isGuru ? 'Dashboard Guru & Pendidik' : 'Dashboard Administrator';
   }
-  if (pathname.startsWith('/admin/pendaftaran-siswa')) {
+  if (normalized.startsWith('/admin/pendaftaran-siswa')) {
     return 'Pendaftaran Siswa';
   }
-  if (pathname.startsWith('/admin/lamaran-guru')) {
+  if (normalized.startsWith('/admin/lamaran-guru')) {
     return 'Lamaran Guru';
   }
-  if (pathname.startsWith('/admin/periode')) {
+  if (normalized.startsWith('/admin/periode')) {
     return 'Periode & Kuota';
   }
-  if (pathname.startsWith('/admin/unit-pendidikan')) {
+  if (normalized.startsWith('/admin/unit-pendidikan')) {
     return 'Unit Pendidikan';
   }
-  if (pathname.startsWith('/admin/syarat-dokumen')) {
+  if (normalized.startsWith('/admin/syarat-dokumen')) {
     return 'Syarat Dokumen';
   }
-  if (pathname.startsWith('/admin/lowongan-guru')) {
+  if (normalized.startsWith('/admin/lowongan-guru')) {
     return 'Lowongan Guru';
   }
-  if (pathname.startsWith('/admin/cms')) {
+  if (normalized.startsWith('/admin/cms')) {
     return isGuru ? 'Kelola Konten & Berita' : 'CMS & Pengaturan Situs';
   }
-  if (pathname.startsWith('/admin/pesan-kontak')) {
+  if (normalized.startsWith('/admin/pesan-kontak')) {
     return 'Pesan Kontak';
   }
-  if (pathname.startsWith('/admin/laporan')) {
+  if (normalized.startsWith('/admin/laporan')) {
     return 'Laporan Pendaftaran';
   }
-  if (pathname.startsWith('/admin/keuangan')) {
+  if (normalized.startsWith('/admin/keuangan')) {
     return 'Dashboard Keuangan';
   }
-  if (pathname.startsWith('/admin/pengguna')) {
+  if (normalized.startsWith('/admin/pengguna')) {
     return 'Pengguna & Role';
   }
-  if (pathname.startsWith('/admin/log-aktivitas')) {
+  if (normalized.startsWith('/admin/log-aktivitas')) {
     return isSuperAdmin ? 'Log Aktivitas' : 'Log Aktivitas Akun';
   }
   return '';
@@ -127,7 +128,7 @@ export const AdminLayout: React.FC = () => {
       const next = collapse !== undefined ? collapse : !prev;
       try {
         localStorage.setItem('padindi_sidebar_collapsed', String(next));
-      } catch {}
+      } catch { }
       return next;
     });
   };
@@ -159,14 +160,15 @@ export const AdminLayout: React.FC = () => {
   const [logoutError, setLogoutError] = useState<string | null>(null);
 
   const { data: user } = useCurrentUser();
-  const isGuru = Boolean(user?.roles?.includes('guru') && !user?.roles?.includes('super_admin'));
   const isStaffOnly = Boolean(user?.roles?.includes('staff') && !user?.roles?.includes('super_admin'));
   const isSuperAdmin = Boolean(user?.roles?.includes('super_admin'));
+  const isGuru = Boolean(user?.roles?.includes('guru') && !isStaffOnly && !isSuperAdmin);
+  const portalPrefix = isGuru ? '/guru' : '/admin';
 
-  // Jika akun adalah role Staf internal, arahkan ke rute portal staff (/staff/*) agar sidebar staf tetap konsisten
+  // Arahkan Staff ke /staff/* dan Guru ke /guru/* agar URL sesuai perannya
   useEffect(() => {
     if (isStaffOnly) {
-      if (pathname === '/admin/dashboard' || pathname === '/admin' || pathname === '/admin/') {
+      if (pathname === '/admin/dashboard' || pathname === '/admin' || pathname === '/admin/' || pathname === '/guru' || pathname === '/guru/dashboard') {
         navigate('/staff/dashboard', { replace: true });
       } else if (pathname.startsWith('/admin/pendaftaran-siswa')) {
         navigate(pathname.replace('/admin/pendaftaran-siswa', '/staff/pendaftaran-siswa'), { replace: true });
@@ -179,12 +181,21 @@ export const AdminLayout: React.FC = () => {
       } else if (pathname.startsWith('/admin/cms')) {
         navigate('/staff/konten', { replace: true });
       }
+      return;
     }
-  }, [isStaffOnly, pathname, navigate]);
+
+    if (isGuru && (pathname === '/admin' || pathname.startsWith('/admin/'))) {
+      navigate(pathname.replace(/^\/admin(?=\/|$)/, '/guru') || '/guru/dashboard', { replace: true });
+    } else if (user && !isGuru && (pathname === '/guru' || pathname.startsWith('/guru/'))) {
+      navigate(pathname.replace(/^\/guru(?=\/|$)/, '/admin') || '/admin/dashboard', { replace: true });
+    }
+  }, [user, isStaffOnly, isGuru, pathname, navigate]);
   const activeMenuTitle = getActiveMenuTitle(pathname, isGuru, isSuperAdmin);
   const visibleGroups = NAV_GROUPS.map((group) => ({
     ...group,
-    items: group.items.filter((item) => hasPermission(user, item.permission)),
+    items: group.items
+      .filter((item) => hasPermission(user, item.permission))
+      .map((item) => ({ ...item, to: item.to.replace(/^\/admin/, portalPrefix) })),
   })).filter((group) => group.items.length > 0);
 
   useEffect(() => {
