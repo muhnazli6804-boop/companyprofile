@@ -40,15 +40,26 @@ class DocumentVerificationController extends Controller
 
         $validated = $request->validate([
             'verification_status' => ['required', Rule::enum(DocumentVerificationStatus::class)],
-            'verification_note' => ['nullable', 'string', 'max:500'],
+            'verification_note' => ['nullable', 'required_if:verification_status,invalid', 'string', 'max:500'],
         ], [
             'verification_status.required' => 'Status verifikasi dokumen wajib dipilih.',
             'verification_status.enum' => 'Status verifikasi dokumen tidak valid.',
+            'verification_note.required_if' => 'Catatan alasan penolakan wajib diisi jika dokumen dinyatakan tidak valid.',
         ]);
+
+        $note = isset($validated['verification_note']) ? trim($validated['verification_note']) : null;
+        if (($validated['verification_status'] ?? null) === 'invalid' && ($note === null || $note === '')) {
+            return response()->json([
+                'message' => 'Catatan alasan penolakan wajib diisi jika dokumen dinyatakan tidak valid.',
+                'errors' => [
+                    'verification_note' => ['Catatan alasan penolakan wajib diisi jika dokumen dinyatakan tidak valid.'],
+                ],
+            ], 422);
+        }
 
         $document->update([
             'verification_status' => $validated['verification_status'],
-            'verification_note' => $validated['verification_note'] ?? null,
+            'verification_note' => $note !== '' ? $note : null,
             'verified_by' => $request->user()?->id,
             'verified_at' => now(),
         ]);
