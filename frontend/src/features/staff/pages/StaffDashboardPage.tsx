@@ -121,38 +121,43 @@ export const StaffDashboardPage: React.FC = () => {
   const draftData = [5, 8, 11, 7, 9, 14];
 
   return (
-    <div className="space-y-6 md:space-y-8 animate-in fade-in duration-200">
-      {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-navy via-[#0C3259] to-primary text-white p-6 rounded-card shadow-sm border border-navy/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-star/20 text-star text-xs font-bold">
-            Portal Guru & Staf Pengelola Konten
-          </span>
-          <h1 className="font-display font-bold text-2xl text-white">
-            Selamat Datang, {user?.name || 'Bapak/Ibu Pendidik'}
-          </h1>
-          <p className="text-xs sm:text-sm text-white/80 max-w-2xl leading-relaxed">
-            Kelola publikasi berita, artikel, dan konten website Yayasan Padindi secara terpadu.
-            Setiap konten yang diajukan akan ditinjau oleh Administrator sebelum tampil di Landing Page publik.
-          </p>
-        </div>
+    <div className="flex flex-col gap-6">
+      {/* Welcome Banner disamakan dengan Dashboard Superadmin & Guru */}
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-navy via-[#0C3259] to-primary text-white p-6 md:p-8 shadow-md border border-navy/20">
+        <div className="absolute -right-10 -bottom-10 w-64 h-64 bg-star/15 rounded-full pointer-events-none blur-3xl" />
+        <div className="absolute right-48 -top-12 w-48 h-48 bg-blue-400/10 rounded-full pointer-events-none blur-2xl" />
 
-        {/* Quick Action Buttons */}
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <Link
-            to="/staff/berita/tambah"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-star text-navy font-bold text-xs rounded-control hover:bg-star/90 transition-all shadow-md active:scale-95"
-          >
-            <PlusCircle size={15} />
-            <span>Buat Berita Baru</span>
-          </Link>
-          <Link
-            to="/staff/konten"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs rounded-control transition-all border border-white/20"
-          >
-            <FolderPlus size={15} />
-            <span>Kelola Konten</span>
-          </Link>
+        <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-star/20 text-star text-xs font-bold border border-star/30 backdrop-blur-xs">
+              Portal Staf Pengelola Konten &amp; Layanan
+            </span>
+            <h1 className="text-2xl md:text-3xl font-display font-bold text-white tracking-tight">
+              Selamat Datang, {user?.name || 'Staf Tata Usaha'}
+            </h1>
+            <p className="text-xs sm:text-sm text-white/80 max-w-2xl leading-relaxed">
+              Kelola publikasi berita, artikel, dan konten website Yayasan Padindi secara terpadu.
+              Setiap konten yang diajukan akan ditinjau oleh Administrator sebelum tampil di Landing Page publik.
+            </p>
+          </div>
+
+          {/* Quick Action Buttons */}
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <Link
+              to="/staff/berita/tambah"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-star text-navy font-bold text-xs rounded-control hover:bg-star/90 transition-all shadow-md active:scale-95"
+            >
+              <PlusCircle size={15} />
+              <span>Buat Berita Baru</span>
+            </Link>
+            <Link
+              to="/staff/konten"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs rounded-control transition-all border border-white/20"
+            >
+              <FolderPlus size={15} />
+              <span>Kelola Konten</span>
+            </Link>
+          </div>
         </div>
       </div>
 
