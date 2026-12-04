@@ -27,7 +27,6 @@ export const StaffLoginPage: React.FC = () => {
   const {
     register,
     handleSubmit,
-    setValue,
     setError,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormData>({
@@ -49,9 +48,9 @@ export const StaffLoginPage: React.FC = () => {
           if (meRes.data?.data) {
             queryClient.setQueryData(['currentUser'], meRes.data.data);
             const userRoles = meRes.data.data.roles || [];
-            // Akun guru memiliki dashboard tersendiri di /admin/dashboard
+            // Akun guru memiliki dashboard tersendiri di /guru/dashboard
             if (userRoles.includes('guru') && !userRoles.includes('staff') && !userRoles.includes('super_admin')) {
-              destination = '/admin/dashboard';
+              destination = '/guru/dashboard';
             }
           }
         } catch {
@@ -107,11 +106,6 @@ export const StaffLoginPage: React.FC = () => {
     }
   };
 
-  const fillDemo = (email: string) => {
-    setValue('email', email, { shouldValidate: true });
-    setValue('password', 'password123', { shouldValidate: true });
-  };
-
   return (
     <div className="max-w-md mx-auto my-12 p-6 md:p-8 bg-white border border-line rounded-panel shadow-sm">
       <SeoHead title="Masuk Portal Staf — Yayasan Padindi" />
@@ -141,7 +135,7 @@ export const StaffLoginPage: React.FC = () => {
           label="Alamat Email"
           type="email"
           autoComplete="email"
-          placeholder="guru@padindi.id atau staff@padindi.id"
+          placeholder="nama@padindi.id"
           error={errors.email?.message}
           {...register('email')}
         />
@@ -196,31 +190,6 @@ export const StaffLoginPage: React.FC = () => {
           <p className="mt-0.5">
             Akun Staf didaftarkan oleh Administrator Yayasan dan tidak dapat melakukan registrasi mandiri. Silakan hubungi Administrator jika belum memiliki akses.
           </p>
-        </div>
-      </div>
-
-      {/* Akses Cepat Akun Demo */}
-      <div className="mt-6 pt-5 border-t border-line text-center">
-        <p className="font-sans text-xs text-muted mb-2.5">
-          Akses Cepat Akun Demo (Uji Coba):
-        </p>
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => fillDemo('staff@padindi.id')}
-            className="px-3 py-2 text-xs rounded-control bg-tint-50 hover:bg-tint-100 text-ink border border-line text-left transition"
-          >
-            <div className="font-bold text-primary">Akun Staf</div>
-            <div className="text-[11px] text-muted">staff@padindi.id (Portal Staf)</div>
-          </button>
-          <button
-            type="button"
-            onClick={() => fillDemo('guru@padindi.id')}
-            className="px-3 py-2 text-xs rounded-control bg-tint-50 hover:bg-tint-100 text-ink border border-line text-left transition"
-          >
-            <div className="font-bold text-primary">Akun Guru</div>
-            <div className="text-[11px] text-muted">guru@padindi.id (Dashboard Guru)</div>
-          </button>
         </div>
       </div>
 
