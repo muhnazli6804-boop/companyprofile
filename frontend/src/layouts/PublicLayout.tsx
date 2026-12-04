@@ -71,20 +71,30 @@ export const PublicLayout: React.FC = () => {
 
   const isStaffOnly = Boolean(
     currentUser?.user_type === 'admin' &&
-      currentUser.roles?.includes('staff') &&
+    currentUser.roles?.includes('staff') &&
+    !currentUser.roles?.includes('super_admin'),
+  );
+  const isGuruOnly = Boolean(
+    currentUser?.user_type === 'admin' &&
+      currentUser.roles?.includes('guru') &&
+      !currentUser.roles?.includes('staff') &&
       !currentUser.roles?.includes('super_admin'),
   );
   const accountHref =
     currentUser?.user_type === 'admin'
       ? isStaffOnly
         ? '/staff/dashboard'
-        : '/admin/dashboard'
+        : isGuruOnly
+          ? '/guru/dashboard'
+          : '/admin/dashboard'
       : '/akun/pendaftaran';
   const accountLabel =
     currentUser?.user_type === 'admin'
       ? isStaffOnly
         ? 'Portal Staf'
-        : 'Dashboard Admin'
+        : isGuruOnly
+          ? 'Dashboard Guru'
+          : 'Dashboard Admin'
       : 'Pendaftaran Saya';
 
   const handleLogout = async () => {
@@ -400,16 +410,44 @@ export const PublicLayout: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-control border border-line bg-white text-ink font-sans font-bold text-sm hover:text-danger hover:border-danger/40 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
-                  style={{ minHeight: 40 }}
-                  title="Keluar dari akun"
-                >
-                  <LogOut className="w-4 h-4 shrink-0" />
-                  <span>Keluar</span>
-                </button>
+                <div className="flex items-center gap-2 shrink-0">
+                  <div className="relative group">
+                    <Link
+                      to="/akun/profil"
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-control border border-line bg-white text-ink font-sans font-bold text-sm hover:border-primary hover:text-primary transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      style={{ minHeight: 40 }}
+                    >
+                      <UserIcon className="w-4 h-4 shrink-0" />
+                      <span>Profil</span>
+                    </Link>
+                    <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute right-0 top-full pt-2 z-50">
+                      <div className="w-48 bg-white border border-line rounded-panel shadow-float py-1.5">
+                        <Link
+                          to="/akun/profil"
+                          className="block px-4 py-2 text-sm font-sans text-ink hover:bg-tint-100 hover:text-primary"
+                        >
+                          Profil Saya
+                        </Link>
+                        <Link
+                          to="/akun/ubah-password"
+                          className="block px-4 py-2 text-sm font-sans text-ink hover:bg-tint-100 hover:text-primary"
+                        >
+                          Ubah Kata Sandi
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-control border border-line bg-white text-ink font-sans font-bold text-sm hover:text-danger hover:border-danger/40 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+                    style={{ minHeight: 40 }}
+                    title="Keluar dari akun"
+                  >
+                    <LogOut className="w-4 h-4 shrink-0" />
+                    <span>Keluar</span>
+                  </button>
+                </div>
               )
             ) : (
               <Link
@@ -504,7 +542,7 @@ export const PublicLayout: React.FC = () => {
               <div className="pt-2 mt-2 border-t border-line px-6 py-3">
                 {currentUser ? (
                   <div className="flex flex-col gap-2">
-                    {currentUser.user_type === 'admin' && (
+                    {currentUser.user_type === 'admin' ? (
                       <Link
                         to={accountHref}
                         onClick={handleNavLinkClick}
@@ -512,6 +550,23 @@ export const PublicLayout: React.FC = () => {
                       >
                         {accountLabel}
                       </Link>
+                    ) : (
+                      <>
+                        <Link
+                          to="/akun/profil"
+                          onClick={handleNavLinkClick}
+                          className="font-sans font-bold text-base text-primary py-2"
+                        >
+                          Profil Saya
+                        </Link>
+                        <Link
+                          to="/akun/ubah-password"
+                          onClick={handleNavLinkClick}
+                          className="font-sans font-semibold text-base text-ink hover:text-primary py-2"
+                        >
+                          Ubah Kata Sandi
+                        </Link>
+                      </>
                     )}
                     <button
                       type="button"
@@ -546,8 +601,14 @@ export const PublicLayout: React.FC = () => {
 
       {/* Footer minimal */}
       <footer className="bg-navy text-white py-6">
-        <div className="max-w-content mx-auto px-4 md:px-6 lg:px-8 text-center">
+        <div className="max-w-content mx-auto px-4 md:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
           <p className="font-sans text-sm text-white/80">&copy; {new Date().getFullYear()} {siteName}</p>
+          <Link
+            to="/kebijakan-privasi"
+            className="font-sans text-sm text-white/80 hover:text-white underline-offset-4 hover:underline"
+          >
+            Kebijakan Privasi
+          </Link>
         </div>
       </footer>
     </div>
