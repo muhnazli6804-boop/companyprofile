@@ -65,6 +65,7 @@ export const StaffLayout: React.FC = () => {
       // fallback
     }
     localStorage.removeItem('auth_token');
+    localStorage.removeItem('auth_session_hint');
     queryClient.clear();
     await ensureCsrfCookie();
     navigate('/staff/login', { replace: true });

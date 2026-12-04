@@ -220,6 +220,7 @@ export const AdminLayout: React.FC = () => {
       }
     }
     localStorage.removeItem('auth_token');
+    localStorage.removeItem('auth_session_hint');
     queryClient.clear();
     navigate('/masuk', { replace: true });
   };

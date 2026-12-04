@@ -42,6 +42,7 @@ export const StaffLoginPage: React.FC = () => {
 
       if (res.data.data?.user_type === 'admin') {
         localStorage.removeItem('auth_token');
+        localStorage.setItem('auth_session_hint', '1');
         let destination = '/staff/dashboard';
         try {
           const meRes = await apiClient.get<ApiResponse<User>>('/auth/me');
@@ -61,12 +62,22 @@ export const StaffLoginPage: React.FC = () => {
         return;
       }
 
-      // Akun pendaftar umum diarahkan ke akun / dicegah di portal staf
+      // Akun pendaftar umum tidak diizinkan masuk melalui Portal Staf:
+      // jangan simpan token, segera akhiri sesi di server, lalu tampilkan pesan penolakan.
+      localStorage.removeItem('auth_token');
+      localStorage.removeItem('auth_session_hint');
       const token = res.data.data?.token;
-      if (token) {
-        localStorage.setItem('auth_token', token);
+      try {
+        await apiClient.post(
+          '/auth/logout',
+          {},
+          token ? { headers: { Authorization: `Bearer ${token}` } } : undefined,
+        );
+      } catch {
+        // abaikan galat logout saat pembersihan
       }
-      await queryClient.invalidateQueries({ queryKey: ['currentUser'] });
+      queryClient.setQueryData(['currentUser'], null);
+      queryClient.removeQueries({ queryKey: ['currentUser'] });
       setServerError('Akun ini terdaftar sebagai pendaftar murid/guru umum. Halaman ini khusus untuk Akun Staf Tata Usaha.');
     } catch (err: unknown) {
       const errObj = err as {

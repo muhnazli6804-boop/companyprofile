@@ -46,6 +46,7 @@ export const LoginPage: React.FC = () => {
       if (res.data.data?.user_type === 'admin') {
         // Admin hanya memakai cookie sesi: buang token Bearer basi, tunggu /auth/me sebelum pindah.
         localStorage.removeItem('auth_token');
+        localStorage.setItem('auth_session_hint', '1');
         let destination = '/admin/dashboard';
         try {
           const meRes = await apiClient.get<ApiResponse<User>>('/auth/me');

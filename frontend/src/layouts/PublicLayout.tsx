@@ -41,7 +41,9 @@ export const PublicLayout: React.FC = () => {
   const queryClient = useQueryClient();
   const isHomePage = location.pathname === '/';
 
-  const token = localStorage.getItem('auth_token');
+  const hasAuthHint = Boolean(
+    localStorage.getItem('auth_token') || localStorage.getItem('auth_session_hint'),
+  );
 
   const { data: publicSettings } = usePublicSettings();
   const siteName = publicSettings?.site_name || 'Yayasan Padindi';
@@ -57,14 +59,33 @@ export const PublicLayout: React.FC = () => {
         const status = (err as { response?: { status?: number } })?.response?.status;
         if (status === 401) {
           localStorage.removeItem('auth_token');
+          localStorage.removeItem('auth_session_hint');
         }
         return null;
       }
     },
-    enabled: Boolean(token),
+    enabled: hasAuthHint,
     retry: false,
     staleTime: 5 * 60 * 1000,
   });
+
+  const isStaffOnly = Boolean(
+    currentUser?.user_type === 'admin' &&
+      currentUser.roles?.includes('staff') &&
+      !currentUser.roles?.includes('super_admin'),
+  );
+  const accountHref =
+    currentUser?.user_type === 'admin'
+      ? isStaffOnly
+        ? '/staff/dashboard'
+        : '/admin/dashboard'
+      : '/akun/pendaftaran';
+  const accountLabel =
+    currentUser?.user_type === 'admin'
+      ? isStaffOnly
+        ? 'Portal Staf'
+        : 'Dashboard Admin'
+      : 'Pendaftaran Saya';
 
   const handleLogout = async () => {
     try {
@@ -73,8 +94,12 @@ export const PublicLayout: React.FC = () => {
       // Continue cleanup
     }
     localStorage.removeItem('auth_token');
+    localStorage.removeItem('auth_session_hint');
     queryClient.setQueryData(['currentUser'], null);
-    queryClient.invalidateQueries();
+    queryClient.removeQueries({ queryKey: ['currentUser'] });
+    queryClient.invalidateQueries({
+      predicate: (query) => query.queryKey[0] !== 'currentUser',
+    });
     navigate('/');
   };
 
@@ -324,11 +349,11 @@ export const PublicLayout: React.FC = () => {
             {currentUser ? (
               <div className="flex items-center gap-3 pl-2 border-l border-line">
                 <Link
-                  to="/akun/pendaftaran"
+                  to={accountHref}
                   className="inline-flex items-center gap-1.5 font-sans font-bold text-sm text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-control px-2 py-1"
                 >
                   <UserIcon className="w-4 h-4" />
-                  <span>Pendaftaran Saya</span>
+                  <span>{accountLabel}</span>
                 </Link>
                 <button
                   type="button"
@@ -422,11 +447,11 @@ export const PublicLayout: React.FC = () => {
                 {currentUser ? (
                   <div className="flex flex-col gap-2">
                     <Link
-                      to="/akun/pendaftaran"
+                      to={accountHref}
                       onClick={handleNavLinkClick}
                       className="font-sans font-bold text-base text-primary py-2"
                     >
-                      Pendaftaran Saya
+                      {accountLabel}
                     </Link>
                     <button
                       type="button"
