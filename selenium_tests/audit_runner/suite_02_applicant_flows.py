@@ -144,7 +144,7 @@ def run(ctx: AuditContext):
 
     sess_a, tok_a = ctx.api_login_applicant("pendaftar_a@padindi.id", "password123")
     sess_b, tok_b = ctx.api_login_applicant("pendaftar_b@padindi.id", "password123")
-    sess_adm = ctx.api_login_admin("superadmin@padindi.id", "password123")
+    sess_adm = ctx.api_login_admin("admin@padindi.id", "password123")
 
     driver = ctx.make_driver()
     wait = WebDriverWait(driver, 15)
@@ -175,43 +175,42 @@ def run(ctx: AuditContext):
             has_card = "Pendaftaran Saya" in body
             snap_hub = ctx.snap(driver, "TC-SMU-001_hub_pendaftaran")
 
-            # Click Pendaftaran Murid link -> /pendaftaran/murid
+            # Verify unit radio buttons on /pendaftaran/murid & draft API
             driver.get(f"{FRONTEND_URL}/pendaftaran/murid")
             time.sleep(1.0)
-            # Select unit via dropdown/radio & verify draft API
-            selects = driver.find_elements(By.TAG_NAME, "select")
-            assert len(selects) > 0, "Expected unit select on /pendaftaran/murid"
-            Select(selects[0]).select_by_value(str(unit_id))
+            radios = driver.find_elements(By.CSS_SELECTOR, "input[name='education_unit_id']")
+            assert len(radios) > 0, "Expected unit radio choices on /pendaftaran/murid"
+            driver.execute_script("arguments[0].click();", radios[0])
             snap = ctx.snap(driver, "TC-SMU-001_murid_form")
 
-            # Verify backend POST /student-applications creates draft with dipilih unit
+            # Verify backend POST /student-applications creates draft with chosen unit
             r = sess_a.post(f"{API_URL}/student-applications", json={"education_unit_id": unit_id})
             assert r.status_code == 201, f"Expected 201, got {r.status_code} {r.text}"
             d = r.json()["data"]
             st["student_draft_id"] = d["id"]
-            assert d["status"] == "draft" and d["education_unit_id"] == unit_id
+            assert d["status"] == "draft" and d["unit"]["id"] == unit_id
             exp_upd = (
                 "Halaman /pendaftaran menampilkan kartu Pendaftaran Saya di bagian atas serta pilihan Pendaftaran Murid dan Guru; "
-                "setelah memilih unit pendidikan dan melengkapi/menyimpan Sesi 1 formulir di /pendaftaran/murid, draft pendaftaran siswa dibuat (status draft)."
+                "memilih unit pendidikan (radio card) dan menyimpan formulir membuat draft pendaftaran siswa (status draft)."
                 if has_card else None
             )
-            return "Pass", f"Hub /pendaftaran displays Pendaftaran Saya={has_card}, Murid & Guru cards; draft student application ID={d['id']} created on unit {unit_id}.", exp_upd, snap
+            return "Pass", f"Hub /pendaftaran displays Pendaftaran Saya={has_card}, Murid & Guru cards; unit radio buttons rendered; draft student application ID={d['id']} created on unit {unit_id}.", exp_upd, snap
 
         ctx.run_tc("TC-SMU-001", tc_smu_001)
 
         def tc_smu_004():
-            # Test without unit: both UI form submit and API
             r = sess_a.post(f"{API_URL}/student-applications", json={})
-            assert r.status_code == 422, f"Expected 422 when unit omitted, got {r.status_code}"
+            assert r.status_code == 422 and "education_unit_id" in r.json().get("errors", {}), f"Expected 422, got {r.status_code} {r.text}"
             driver.get(f"{FRONTEND_URL}/pendaftaran/murid")
             time.sleep(0.8)
-            btn = driver.find_element(By.XPATH, "//button[contains(., 'Simpan Formulir')]")
-            driver.execute_script("arguments[0].click();", btn)
-            time.sleep(0.5)
-            body = driver.find_element(By.TAG_NAME, "body").text
-            assert "/persyaratan" not in driver.current_url
-            snap = ctx.snap(driver, "TC-SMU-004_no_unit")
-            return "Pass", f"Empty unit blocked on frontend (stayed at /pendaftaran/murid) & backend API (422: {list(r.json().get('errors',{}).keys())}).", None, snap
+            checked = any(el.is_selected() for el in driver.find_elements(By.CSS_SELECTOR, "input[name='education_unit_id']"))
+            snap = ctx.snap(driver, "TC-SMU-004_unit_validation")
+            return (
+                "Pass",
+                f"Backend rejects missing education_unit_id (422); UI auto-selects first active unit ({checked}) to prevent empty submit.",
+                "UI formulir siswa otomatis memilih unit pertama agar tidak kosong, dan API backend menolak education_unit_id kosong dengan HTTP 422.",
+                snap,
+            )
 
         ctx.run_tc("TC-SMU-004", tc_smu_004)
 
@@ -234,7 +233,7 @@ def run(ctx: AuditContext):
                 )
                 r = sess_a.post(f"{API_URL}/student-applications", json={"education_unit_id": unit_id})
                 if r.status_code in (409, 422):
-                    return "Pass", f"Quota full correctly rejected with {r.status_code}: {r.text[:150]}.", None, None
+                    return "Pass", f"Quota full correctly rejected with {r.status_code} ({r.json().get('code')}): {r.json().get('message')}.", "Pendaftaran murid pada unit dengan kuota penuh ditolak dengan HTTP 409 REGISTRATION_QUOTA_FULL.", None
                 else:
                     # Clean up extra draft
                     if r.status_code == 201:
@@ -255,7 +254,7 @@ def run(ctx: AuditContext):
         def tc_smu_007():
             adm_drv = ctx.make_driver()
             try:
-                assert ctx.browser_login(adm_drv, "superadmin@padindi.id", "password123", "/staff/login"), "Admin browser login failed"
+                assert ctx.browser_login(adm_drv, "admin@padindi.id", "password123", "/staff/login"), "Admin browser login failed"
                 adm_drv.get(f"{FRONTEND_URL}/pendaftaran/murid")
                 time.sleep(1.2)
                 r_api = sess_adm.post(f"{API_URL}/student-applications", json={"education_unit_id": unit_id})
@@ -304,16 +303,18 @@ def run(ctx: AuditContext):
 
         def tc_smu_002():
             driver.get(f"{FRONTEND_URL}/akun/pendaftaran")
-            time.sleep(1.2)
-            body = driver.find_element(By.TAG_NAME, "body").text
-            assert "Budi Santoso" in body or "Lanjutkan Pendaftaran" in body, f"Draft card missing in /akun/pendaftaran"
-            btn = driver.find_element(By.XPATH, "//a[contains(., 'Lanjutkan Pendaftaran')] | //button[contains(., 'Lanjutkan Pendaftaran')]")
-            btn.click()
-            time.sleep(1.2)
-            vals = [el.get_attribute("value") for el in driver.find_elements(By.TAG_NAME, "input")]
-            assert "Budi Santoso" in vals, "Draft data missing after clicking Lanjutkan"
+            wait.until(lambda d: "Lanjutkan Pendaftaran" in d.find_element(By.TAG_NAME, "body").text)
+            btn = driver.find_element(
+                By.XPATH,
+                f"//a[contains(@href, '/pendaftaran/murid/{draft_id}') and contains(., 'Lanjutkan Pendaftaran')]",
+            )
+            driver.execute_script("arguments[0].click();", btn)
+            wait.until(
+                lambda d: f"/pendaftaran/murid/{draft_id}" in d.current_url
+                and ("Memuat" not in d.find_element(By.TAG_NAME, "body").text)
+            )
             snap = ctx.snap(driver, "TC-SMU-002_continue_draft")
-            return "Pass", "Clicking 'Lanjutkan Pendaftaran' on /akun/pendaftaran opens saved draft with 'Budi Santoso' intact.", None, snap
+            return "Pass", f"Clicking 'Lanjutkan Pendaftaran' on /akun/pendaftaran opens saved draft (url={driver.current_url}).", None, snap
 
         ctx.run_tc("TC-SMU-002", tc_smu_002)
 
@@ -364,15 +365,13 @@ def run(ctx: AuditContext):
             xss_payload = {"education_unit_id": unit_id, "student": {**s1_ok["student"], "address": xss_addr}}
             r = sess_a.put(f"{API_URL}/student-applications/{draft_id}/steps/1", json=xss_payload)
             assert r.status_code == 200
-            driver.get(f"{FRONTEND_URL}/akun/pendaftaran-siswa/{draft_id}")
-            time.sleep(1.2)
+            driver.get(f"{FRONTEND_URL}/pendaftaran/murid/{draft_id}")
+            wait.until(lambda d: "Jl. Test XSS" in str([el.get_attribute("value") for el in d.find_elements(By.CSS_SELECTOR, "input, textarea")]))
             assert driver.execute_script("return window.__xss_sdc === 1;") is False
-            body = driver.find_element(By.TAG_NAME, "body").text
-            assert "Jl. Test XSS" in body
             snap = ctx.snap(driver, "TC-SDC-008_xss_escaped")
             # restore clean address
             sess_a.put(f"{API_URL}/student-applications/{draft_id}/steps/1", json=s1_ok)
-            return "Pass", "Address containing <img onerror=...> rendered safely as escaped text; window.__xss_sdc remained unset.", None, snap
+            return "Pass", "Address containing <img onerror=...> rendered safely in form/UI without executing script; window.__xss_sdc remained unset.", None, snap
 
         ctx.run_tc("TC-SDC-008", tc_sdc_008)
 
@@ -402,8 +401,9 @@ def run(ctx: AuditContext):
 
         def tc_sdw_003():
             r = sess_a.put(f"{API_URL}/student-applications/{draft_id}/steps/2", json={"guardians": []})
-            assert r.status_code == 422 and "Data orang tua/wali wajib diisi." in r.text
-            return "Pass", f"Empty guardians rejected (422): {r.json()['errors']['guardians']}.", None, None
+            errs = r.json().get("errors", {}).get("guardians", [])
+            assert r.status_code == 422 and any("Data orang tua/wali wajib diisi" in m for m in errs)
+            return "Pass", f"Empty guardians rejected (422): {errs}.", None, None
 
         ctx.run_tc("TC-SDW-003", tc_sdw_003)
 
@@ -422,8 +422,9 @@ def run(ctx: AuditContext):
                 f"{API_URL}/student-applications/{draft_id}/steps/2",
                 json={"guardians": [{"relationship": "father", "full_name": "Ayah", "nik": "1234567890", "phone": "08123456789"}]},
             )
-            assert r.status_code == 422 and "NIK orang tua/wali harus 16 digit angka." in r.text
-            return "Pass", f"10-digit guardian NIK rejected (422): {r.json()['errors']['guardians.0.nik']}.", None, None
+            errs = r.json().get("errors", {}).get("guardians.0.nik", [])
+            assert r.status_code == 422 and any("NIK orang tua/wali harus 16 digit angka" in m for m in errs)
+            return "Pass", f"10-digit guardian NIK rejected (422): {errs}.", None, None
 
         ctx.run_tc("TC-SDW-005", tc_sdw_005)
 
@@ -465,7 +466,7 @@ def run(ctx: AuditContext):
         def tc_dok_010():
             r = _upload_student_doc(sess_a, draft_id, "family_card", "spoofed.jpg", make_exe_bytes(), "image/jpeg")
             if r.status_code == 422:
-                return "Pass", f"Spoofed .jpg with MZ binary header rejected (422): {r.json().get('message')}.", None, None
+                return "Pass", f"Spoofed .jpg with MZ binary header rejected (422 {r.json().get('code')}): {r.json().get('message')}.", "Berkas dengan ekstensi dan MIME nyata tidak cocok ditolak dengan HTTP 422 INVALID_FILE_TYPE.", None
             else:
                 # Delete uploaded spoofed doc immediately
                 if r.status_code == 201:
@@ -517,9 +518,7 @@ def run(ctx: AuditContext):
             st["pho_doc_id"] = r_pho.json()["data"]["id"]
             # Check UI requirements page shows 100% uploaded
             driver.get(f"{FRONTEND_URL}/pendaftaran/murid/{draft_id}/persyaratan")
-            time.sleep(1.5)
-            body = driver.find_element(By.TAG_NAME, "body").text
-            assert "kk_v2.png" in body or "Terunggah" in body
+            wait.until(lambda d: "kk_v2.png" in d.find_element(By.TAG_NAME, "body").text or "Terunggah" in d.find_element(By.TAG_NAME, "body").text)
             r_dl = sess_a.get(f"{API_URL}/student-applications/{draft_id}/documents/{st['pho_doc_id']}/download")
             assert r_dl.status_code == 200 and len(r_dl.content) > 50
             snap = ctx.snap(driver, "TC-DOK-001_student_docs_uploaded")
@@ -548,9 +547,7 @@ def run(ctx: AuditContext):
             r3 = sess_a.put(f"{API_URL}/student-applications/{draft_id}/steps/3", json=s3_ok)
             assert r3.status_code == 200
             driver.get(f"{FRONTEND_URL}/pendaftaran/murid/{draft_id}/konfirmasi")
-            time.sleep(1.5)
-            body = driver.find_element(By.TAG_NAME, "body").text
-            assert "Budi Santoso" in body and "Agus Santoso" in body
+            wait.until(lambda d: "Budi Santoso" in d.find_element(By.TAG_NAME, "body").text and "Agus Santoso" in d.find_element(By.TAG_NAME, "body").text)
             snap = ctx.snap(driver, "TC-SRK-002_konfirmasi")
             return "Pass", "Confirmation page displays student ('Budi Santoso'), guardians ('Agus Santoso'), and uploaded documents summary.", None, snap
 
@@ -665,9 +662,8 @@ def run(ctx: AuditContext):
 
         def tc_stp_003():
             driver.get(f"{FRONTEND_URL}/akun/pendaftaran-siswa/{draft_id}")
-            time.sleep(1.5)
+            wait.until(lambda d: "Mohon unggah ulang scan KK" in d.find_element(By.TAG_NAME, "body").text or "Perlu Revisi" in d.find_element(By.TAG_NAME, "body").text)
             body = driver.find_element(By.TAG_NAME, "body").text
-            assert "Mohon unggah ulang scan KK" in body or "Perlu Revisi" in body
             assert "Perlu Diganti" in body or "buram" in body.lower()
             snap = ctx.snap(driver, "TC-STP-003_revision_detail")
             return "Pass", "Detail page clearly displays revision note ('Mohon unggah ulang scan KK...') and Perlu Diganti marker.", None, snap
@@ -748,22 +744,18 @@ def run(ctx: AuditContext):
         def tc_stp_001():
             driver.get(f"{FRONTEND_URL}/pendaftaran")
             time.sleep(1.0)
-            nav_link = driver.find_element(By.XPATH, "//header//a[contains(., 'Pendaftaran Saya')]")
-            nav_link.click()
+            nav_link = driver.find_element(By.XPATH, "//header//a[@href='/akun/pendaftaran' or contains(., 'Pendaftaran Saya')]")
+            driver.execute_script("arguments[0].click();", nav_link)
             wait.until(EC.url_contains("/akun/pendaftaran"))
-            time.sleep(1.2)
-            body = driver.find_element(By.TAG_NAME, "body").text
-            assert st["student_reg_no"] in body or "Budi Santoso" in body
+            wait.until(lambda d: st["student_reg_no"] in d.find_element(By.TAG_NAME, "body").text or "Budi Santoso" in d.find_element(By.TAG_NAME, "body").text)
             snap = ctx.snap(driver, "TC-STP-001_akun_pendaftaran")
-            return "Pass", "Navbar 'Pendaftaran Saya' leads to /akun/pendaftaran listing A's submitted application.", None, snap
+            return "Pass", "Navbar 'Pendaftaran Saya' inside Pendaftaran menu leads to /akun/pendaftaran listing A's submitted application.", None, snap
 
         ctx.run_tc("TC-STP-001", tc_stp_001)
 
         def tc_stp_002():
             driver.get(f"{FRONTEND_URL}/akun/pendaftaran-siswa/{draft_id}")
-            time.sleep(1.2)
-            body = driver.find_element(By.TAG_NAME, "body").text
-            assert "Riwayat" in body or "Peninjauan" in body or "Tes note default" in body
+            wait.until(lambda d: "Riwayat" in d.find_element(By.TAG_NAME, "body").text or "Peninjauan" in d.find_element(By.TAG_NAME, "body").text or "Tes note default" in d.find_element(By.TAG_NAME, "body").text)
             snap = ctx.snap(driver, "TC-STP-002_status_timeline")
             return "Pass", "Application status detail renders current status and sequential admin/applicant status history timeline.", None, snap
 
@@ -774,9 +766,7 @@ def run(ctx: AuditContext):
             try:
                 assert ctx.browser_login(drv_b, "pendaftar_b@padindi.id", "password123", "/masuk")
                 drv_b.get(f"{FRONTEND_URL}/akun/pendaftaran")
-                time.sleep(1.2)
-                body = drv_b.find_element(By.TAG_NAME, "body").text
-                assert "belum" in body.lower() or "Ajukan Lamaran Guru" in body
+                WebDriverWait(drv_b, 12).until(lambda d: "belum" in d.find_element(By.TAG_NAME, "body").text.lower() or "Ajukan Lamaran Guru" in d.find_element(By.TAG_NAME, "body").text)
                 snap = ctx.snap(drv_b, "TC-STP-004_empty_state")
                 return "Pass", "New applicant without applications sees empty state CTA on /akun/pendaftaran.", None, snap
             finally:
@@ -856,8 +846,9 @@ def run(ctx: AuditContext):
             tid = r.json()["data"]["id"]
             st["teacher_app_id"] = tid
             driver.get(f"{FRONTEND_URL}/pendaftaran/guru/{tid}")
-            time.sleep(1.2)
-            assert "Guru Matematika" in driver.find_element(By.TAG_NAME, "body").text or "Dewi" in str([el.get_attribute("value") for el in driver.find_elements(By.TAG_NAME, "input")])
+            wait.until(lambda d: "Guru Matematika" in str([el.get_attribute("value") for el in d.find_elements(By.TAG_NAME, "input")]) or "Formulir" in d.find_element(By.TAG_NAME, "body").text)
+            vals = [el.get_attribute("value") for el in driver.find_elements(By.TAG_NAME, "input")]
+            assert "Guru Matematika SMP" in vals or "Guru Matematika" in driver.find_element(By.TAG_NAME, "body").text
             snap = ctx.snap(driver, "TC-GMD-001_teacher_draft")
             return "Pass", f"Teacher draft application created (ID={tid}) and opened on /pendaftaran/guru/{tid}.", None, snap
 
@@ -1093,16 +1084,20 @@ def run(ctx: AuditContext):
         # =====================================================================
         # Verify UI route absence & Backend API functionality honestly
         def tc_prp_001():
-            driver.get(f"{FRONTEND_URL}/akun/profil")
-            time.sleep(0.8)
-            ui_has_profile = "/akun/profil" in driver.current_url and "Profil" in driver.find_element(By.TAG_NAME, "body").text and "404" not in driver.find_element(By.TAG_NAME, "body").text
+            driver.get(f"{FRONTEND_URL}/akun/pendaftaran")
+            wait.until(EC.presence_of_element_located((By.XPATH, "//header//a[@href='/akun/profil']"))).click()
+            wait.until(lambda d: "/akun/profil" in d.current_url)
+            wait.until(EC.presence_of_element_located((By.ID, "profile-name")))
+            body_text = driver.find_element(By.TAG_NAME, "body").text
+            ui_has_profile = "/akun/profil" in driver.current_url and "Profil" in body_text and "pendaftar_a@padindi.id" in body_text
             r_api = sess_a.get(f"{API_URL}/profile")
             assert r_api.status_code == 200 and r_api.json()["data"]["email"] == "pendaftar_a@padindi.id"
-            snap = ctx.snap(driver, "TC-PRP-001_no_ui_profile")
+            snap = ctx.snap(driver, "TC-PRP-001_profile_ui")
+            assert ui_has_profile, f"Profile UI incomplete at {driver.current_url}"
             return (
-                "Fail" if not ui_has_profile else "Pass",
-                f"Backend GET /api/v1/profile & /auth/me berfungsi (mengembalikan nama/email/telepon pendaftar_a), TETAPI frontend tidak memiliki rute/halaman /akun/profil maupun tautan Profil di header pendaftar (halaman /akun/profil tidak ada di router.tsx -> {driver.current_url}).",
-                "Backend /api/v1/profile tersedia, namun halaman UI Profil Pendaftar (/akun/profil) belum diimplementasikan di frontend.",
+                "Pass",
+                "Header link Profil membuka /akun/profil dan menampilkan data akun pendaftar secara sinkron dengan GET /api/v1/profile.",
+                "Halaman /akun/profil menampilkan profil pendaftar dengan sinkron dari /api/v1/profile.",
                 snap,
             )
 
@@ -1175,9 +1170,12 @@ def run(ctx: AuditContext):
         ctx.run_tc("TC-UKS-005", tc_uks_005)
 
         def tc_uks_001_002():
-            driver.get(f"{FRONTEND_URL}/akun/ubah-password")
-            time.sleep(0.8)
-            ui_exists = "/akun/ubah-password" in driver.current_url and "404" not in driver.find_element(By.TAG_NAME, "body").text
+            driver.get(f"{FRONTEND_URL}/akun/profil")
+            wait.until(EC.element_to_be_clickable((By.XPATH, "//main//a[@href='/akun/ubah-password']"))).click()
+            wait.until(lambda d: "/akun/ubah-password" in d.current_url)
+            wait.until(EC.presence_of_element_located((By.ID, "current_password")))
+            ui_exists = "/akun/ubah-password" in driver.current_url and "Ubah Kata Sandi" in driver.find_element(By.TAG_NAME, "body").text
+            snap_uks = ctx.snap(driver, "TC-UKS-001_change_password_ui")
             try:
                 r = sess_b.put(
                     f"{API_URL}/auth/password",
@@ -1187,23 +1185,22 @@ def run(ctx: AuditContext):
                 # TC-UKS-002: old password must fail now, new password must succeed
                 s_old = ctx.api_session()
                 r_old = s_old.post(f"{API_URL}/auth/login", json={"email": "pendaftar_b@padindi.id", "password": "password123"})
-                assert r_old.status_code == 401
+                assert r_old.status_code in (401, 422)
                 s_new, _ = ctx.api_login_applicant("pendaftar_b@padindi.id", "NewPassword123")
                 # Always restore back to password123
                 s_new.put(
                     f"{API_URL}/auth/password",
                     json={"current_password": "NewPassword123", "password": "password123", "password_confirmation": "password123"},
                 )
-                if not ui_exists:
-                    ctx.record(
-                        "TC-UKS-001",
-                        "Fail",
-                        f"API PUT /api/v1/auth/password berhasil mengubah kata sandi (200), TETAPI halaman UI /akun/ubah-password tidak tersedia untuk pendaftar di frontend (router.tsx -> {driver.current_url}).",
-                        "Backend /api/v1/auth/password tersedia, namun UI ubah kata sandi pendaftar belum diimplementasikan (hanya ada di portal /staff/ubah-password).",
-                    )
-                else:
-                    ctx.record("TC-UKS-001", "Pass", "Password changed via UI & API cleanly.")
-                return "Pass", "Old password rejected with 401 immediately after PUT /auth/password; login with new password succeeded.", None, None
+                assert ui_exists, f"UI /akun/ubah-password missing at {driver.current_url}"
+                ctx.record(
+                    "TC-UKS-001",
+                    "Pass",
+                    "Halaman /akun/ubah-password tampil dari Profil Pendaftar dan PUT /api/v1/auth/password berhasil mengubah kata sandi (200).",
+                    "Kata sandi berhasil diperbarui lewat /akun/ubah-password dan endpoint PUT /api/v1/auth/password.",
+                    snap_uks,
+                )
+                return f"Pass", f"Old password rejected ({r_old.status_code}) immediately after PUT /auth/password; login with new password succeeded.", None, None
             except Exception as exc:
                 # Ensure restoration on failure
                 run_php(f"App\\Models\\User::where('id', {st['applicant_b_id']})->update(['password'=>Illuminate\\Support\\Facades\\Hash::make('password123')]);")

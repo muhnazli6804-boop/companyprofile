@@ -84,9 +84,16 @@ class AuditContext:
     def run_tc(self, tc_id: str, fn):
         try:
             res = fn()
+            if res is None and tc_id in self.results:
+                return
             if isinstance(res, tuple):
                 status, note = res[0], res[1]
-                extra = res[2] if len(res) > 2 else {}
+                if len(res) >= 4:
+                    extra = {"expected_override": res[2], "screenshot": res[3]}
+                elif len(res) == 3:
+                    extra = res[2] if isinstance(res[2], dict) else {"expected_override": res[2]}
+                else:
+                    extra = {}
             else:
                 status, note, extra = "Pass", str(res), {}
             self.record(
@@ -98,7 +105,7 @@ class AuditContext:
                 screenshot=extra.get("screenshot"),
             )
         except Exception as e:
-            self.record(tc_id, "Fail", f"Exception: {str(e)[:280]}")
+            self.record(tc_id, "Fail", f"Exception: {type(e).__name__}: {str(e)[:260]}")
 
     def make_driver(self, width=1366, height=768):
         opts = ChromeOptions()
@@ -127,30 +134,34 @@ class AuditContext:
     def close_all(self):
         for d in self.drivers:
             try:
-                d.quit()
+                svc = getattr(d, "service", None)
+                if svc is not None and getattr(svc, "process", None) is not None:
+                    svc.process.kill()
             except Exception:
                 pass
         self.drivers = []
 
-    def api_session(self, bearer_token: str = None) -> requests.Session:
+    def api_session(self, bearer_token: str = None, stateful: bool = False) -> requests.Session:
         s = requests.Session()
-        s.headers.update({
-            "Accept": "application/json",
-            "Origin": FRONTEND_URL,
-            "Referer": f"{FRONTEND_URL}/",
-        })
+        s.headers.update({"Accept": "application/json"})
+        if stateful:
+            s.headers.update({
+                "Origin": FRONTEND_URL,
+                "Referer": f"{FRONTEND_URL}/",
+            })
         if bearer_token:
             s.headers["Authorization"] = f"Bearer {bearer_token}"
         return s
 
     def csrf_refresh(self, s: requests.Session):
+        s.headers.update({"Origin": FRONTEND_URL, "Referer": f"{FRONTEND_URL}/"})
         s.get(f"{FRONTEND_URL}/sanctum/csrf-cookie", timeout=10)
         raw = s.cookies.get("XSRF-TOKEN")
         if raw:
             s.headers["X-XSRF-TOKEN"] = urllib.parse.unquote(raw)
 
     def api_login_admin(self, email: str, password: str = "password123") -> requests.Session:
-        s = self.api_session()
+        s = self.api_session(stateful=True)
         self.csrf_refresh(s)
         r = s.post(f"{API_URL}/auth/login", json={"email": email, "password": password}, timeout=10)
         if r.status_code != 200:
@@ -159,12 +170,13 @@ class AuditContext:
         return s
 
     def api_login_applicant(self, email: str, password: str = "password123") -> tuple[requests.Session, str]:
-        s = self.api_session()
-        self.csrf_refresh(s)
+        s = self.api_session(stateful=False)
         r = s.post(f"{API_URL}/auth/login", json={"email": email, "password": password}, timeout=10)
         if r.status_code != 200:
             raise RuntimeError(f"Applicant API login failed for {email}: {r.status_code} {r.text}")
         token = r.json()["data"]["token"]
+        s.cookies.clear()
+        s.headers.pop("X-XSRF-TOKEN", None)
         s.headers["Authorization"] = f"Bearer {token}"
         return s, token
 
@@ -178,6 +190,7 @@ class AuditContext:
         driver.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
         WebDriverWait(driver, 15).until(lambda drv: url_path not in drv.current_url or len(drv.find_elements(By.CSS_SELECTOR, "[role='alert']")) > 0)
         time.sleep(0.5)
+        return url_path not in driver.current_url
 
     def setup_test_accounts(self):
         out = run_php("""
