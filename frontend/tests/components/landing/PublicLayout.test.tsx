@@ -101,4 +101,28 @@ describe('PublicLayout — Navbar', () => {
     const footer = screen.getByRole('contentinfo');
     expect(footer.textContent).toContain('Yayasan Padindi');
   });
+
+  it('menampilkan Pendaftaran Saya di dalam menu Pendaftaran saat pendaftar login dan tombol Keluar di navbar', () => {
+    const authClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    authClient.setQueryData(['currentUser'], {
+      id: 10,
+      name: 'Budi',
+      email: 'budi@example.com',
+      user_type: 'applicant',
+    });
+
+    render(
+      <QueryClientProvider client={authClient}>
+        <MemoryRouter initialEntries={['/']}>
+          <PublicLayout />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+
+    const pendaftaranSayaLink = screen.getByRole('link', { name: 'Pendaftaran Saya' });
+    expect(pendaftaranSayaLink).toHaveAttribute('href', '/akun/pendaftaran');
+    expect(screen.getByRole('button', { name: /Keluar/i })).toBeInTheDocument();
+  });
 });

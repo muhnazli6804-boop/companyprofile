@@ -265,7 +265,7 @@ export const PublicLayout: React.FC = () => {
   }, [menuOpen]);
 
   const navLinkClass = (isActive: boolean) => `
-    font-sans text-base px-1 py-2
+    font-sans text-base px-1 py-2 whitespace-nowrap
     ${isActive ? 'text-primary font-bold' : 'text-ink hover:text-primary'}
     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
     transition-colors
@@ -295,7 +295,7 @@ export const PublicLayout: React.FC = () => {
           {/* Logo / wordmark */}
           <Link
             to="/"
-            className="font-display font-semibold text-xl text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm"
+            className="font-display font-semibold text-xl text-primary whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm"
             aria-label={`${siteName} — Beranda`}
           >
             <img
@@ -315,7 +315,38 @@ export const PublicLayout: React.FC = () => {
           <div className="hidden md:flex items-center gap-6">
             {NAV_LINKS.map((item) => {
               if ('path' in item) {
-                const isActive = location.pathname.startsWith(item.path);
+                const isActive =
+                  location.pathname.startsWith(item.path) ||
+                  location.pathname.startsWith('/akun/pendaftaran');
+                if (currentUser && currentUser.user_type !== 'admin') {
+                  return (
+                    <div key={item.path} className="relative group">
+                      <Link
+                        to={item.path}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={navLinkClass(isActive)}
+                      >
+                        {item.label}
+                      </Link>
+                      <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 z-50">
+                        <div className="w-52 bg-white border border-line rounded-panel shadow-float py-1.5">
+                          <Link
+                            to="/pendaftaran"
+                            className="block px-4 py-2 text-sm font-sans text-ink hover:bg-tint-100 hover:text-primary"
+                          >
+                            Formulir Pendaftaran
+                          </Link>
+                          <Link
+                            to="/akun/pendaftaran"
+                            className="block px-4 py-2 text-sm font-sans font-semibold text-primary hover:bg-tint-100"
+                          >
+                            Pendaftaran Saya
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
                 return (
                   <Link
                     key={item.path}
@@ -347,28 +378,43 @@ export const PublicLayout: React.FC = () => {
 
             {/* Menu Akun / Masuk */}
             {currentUser ? (
-              <div className="flex items-center gap-3 pl-2 border-l border-line">
-                <Link
-                  to={accountHref}
-                  className="inline-flex items-center gap-1.5 font-sans font-bold text-sm text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-control px-2 py-1"
-                >
-                  <UserIcon className="w-4 h-4" />
-                  <span>{accountLabel}</span>
-                </Link>
+              currentUser.user_type === 'admin' ? (
+                <div className="flex items-center gap-2 shrink-0">
+                  <Link
+                    to={accountHref}
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-control bg-primary text-white font-sans font-bold text-sm hover:bg-primary-hover transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    style={{ minHeight: 40 }}
+                  >
+                    <UserIcon className="w-4 h-4 shrink-0" />
+                    <span>{accountLabel}</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="inline-flex items-center justify-center rounded-control border border-line bg-white text-muted hover:text-danger hover:border-danger/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger p-2 shrink-0"
+                    style={{ minHeight: 40, minWidth: 40 }}
+                    title="Keluar dari akun"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span className="sr-only">Keluar</span>
+                  </button>
+                </div>
+              ) : (
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1 font-sans text-sm text-muted hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger rounded-control p-1"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-control border border-line bg-white text-ink font-sans font-bold text-sm hover:text-danger hover:border-danger/40 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+                  style={{ minHeight: 40 }}
                   title="Keluar dari akun"
                 >
-                  <LogOut className="w-4 h-4" />
-                  <span className="sr-only">Keluar</span>
+                  <LogOut className="w-4 h-4 shrink-0" />
+                  <span>Keluar</span>
                 </button>
-              </div>
+              )
             ) : (
               <Link
                 to="/masuk"
-                className="inline-flex items-center justify-center px-4 py-2 rounded-control bg-primary text-white font-sans font-bold text-sm hover:bg-primary-hover active:bg-primary-active transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="inline-flex items-center justify-center px-4 py-2 rounded-control bg-primary text-white font-sans font-bold text-sm hover:bg-primary-hover active:bg-primary-active transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 style={{ minHeight: 40 }}
               >
                 Masuk
@@ -402,22 +448,34 @@ export const PublicLayout: React.FC = () => {
             <nav aria-label="Menu navigasi mobile" className="flex flex-col py-2">
               {NAV_LINKS.map((item) => {
                 if ('path' in item) {
-                  const isActive = location.pathname.startsWith(item.path);
+                  const isActive =
+                    location.pathname.startsWith(item.path) ||
+                    location.pathname.startsWith('/akun/pendaftaran');
                   return (
-                    <Link
-                      key={item.path}
-                      to={item.path}
-                      onClick={handleNavLinkClick}
-                      aria-current={isActive ? 'page' : undefined}
-                      className={`
-                        px-6 py-4 font-sans text-base
-                        ${isActive ? 'text-primary font-bold bg-tint-100' : 'text-ink hover:text-primary hover:bg-tint-100'}
-                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary
-                      `}
-                      style={{ minHeight: 44 }}
-                    >
-                      {item.label}
-                    </Link>
+                    <div key={item.path}>
+                      <Link
+                        to={item.path}
+                        onClick={handleNavLinkClick}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`
+                          block px-6 py-4 font-sans text-base
+                          ${isActive ? 'text-primary font-bold bg-tint-100' : 'text-ink hover:text-primary hover:bg-tint-100'}
+                          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary
+                        `}
+                        style={{ minHeight: 44 }}
+                      >
+                        {item.label}
+                      </Link>
+                      {currentUser && currentUser.user_type !== 'admin' && (
+                        <Link
+                          to="/akun/pendaftaran"
+                          onClick={handleNavLinkClick}
+                          className="block pl-10 pr-6 py-3 font-sans text-sm font-semibold text-primary hover:bg-tint-100"
+                        >
+                          Pendaftaran Saya
+                        </Link>
+                      )}
+                    </div>
                   );
                 }
 
@@ -446,13 +504,15 @@ export const PublicLayout: React.FC = () => {
               <div className="pt-2 mt-2 border-t border-line px-6 py-3">
                 {currentUser ? (
                   <div className="flex flex-col gap-2">
-                    <Link
-                      to={accountHref}
-                      onClick={handleNavLinkClick}
-                      className="font-sans font-bold text-base text-primary py-2"
-                    >
-                      {accountLabel}
-                    </Link>
+                    {currentUser.user_type === 'admin' && (
+                      <Link
+                        to={accountHref}
+                        onClick={handleNavLinkClick}
+                        className="font-sans font-bold text-base text-primary py-2"
+                      >
+                        {accountLabel}
+                      </Link>
+                    )}
                     <button
                       type="button"
                       onClick={() => {
