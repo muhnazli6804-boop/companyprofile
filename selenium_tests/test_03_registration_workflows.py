@@ -10,12 +10,16 @@ class TestRegistrationWorkflows:
     """
 
     def test_tc_smu_001_registration_hub_page(self, driver, base_url):
-        """TC-SMU-001: Halaman Hub Pendaftaran Publik (/pendaftaran)"""
+        """TC-SMU-001: Halaman Hub Pendaftaran Publik (/pendaftaran) menampilkan kartu Pendaftaran Saya serta jalur Murid & Guru"""
         driver.get(f"{base_url}/pendaftaran")
         WebDriverWait(driver, 10).until(
-            EC.presence_of_element_located((By.XPATH, "//*[contains(text(), 'Pendaftaran') or contains(text(), 'Murid') or contains(text(), 'Guru')]"))
+            EC.presence_of_element_located((By.XPATH, "//*[contains(text(), 'Pendaftaran Yayasan Padindi')]"))
         )
         assert "/pendaftaran" in driver.current_url
+        assert driver.find_element(By.XPATH, "//*[contains(text(), 'Pendaftaran Saya')]") is not None
+        assert driver.find_element(By.XPATH, "//a[@href='/akun/pendaftaran']") is not None
+        assert driver.find_element(By.XPATH, "//a[@href='/pendaftaran/murid']") is not None
+        assert driver.find_element(By.XPATH, "//a[@href='/pendaftaran/guru']") is not None
 
     def test_tc_smu_002_student_form_protected_redirect(self, driver, base_url):
         """TC-SMU-002: Akses langsung formulir pendaftaran murid tanpa login dialihkan ke halaman masuk"""
