@@ -1,3 +1,8 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://GANTI-DOMAIN-RAILWAY.up.railway.app/api/:path*" },
+    { "source": "/sanctum/:path*", "destination": "https://GANTI-DOMAIN-RAILWAY.up.railway.app/sanctum/:path*" },
+    { "source": "/storage/:path*", "destination": "https://GANTI-DOMAIN-RAILWAY.up.railway.app/storage/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }

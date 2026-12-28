@@ -30,6 +30,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // Enable Sanctum stateful cookies for SPA
         $middleware->statefulApi();
 
+        // Di belakang proxy Railway/Vercel: percayai X-Forwarded-* agar skema https dan tanda tangan URL benar.
+        $middleware->trustProxies(at: '*');
+
         // Global middleware
         $middleware->append(RequestId::class);
 

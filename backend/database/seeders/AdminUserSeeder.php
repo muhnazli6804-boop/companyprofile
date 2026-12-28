@@ -11,6 +11,11 @@ class AdminUserSeeder extends Seeder
 {
     public function run(): void
     {
+        // Akun demo ber-password bawaan tidak boleh ada di produksi; pakai `php artisan app:create-admin`.
+        if (app()->isProduction()) {
+            return;
+        }
+
         $admin = User::firstOrCreate(
             ['email' => 'admin@padindi.id'],
             [
