@@ -78,7 +78,7 @@ export const StaffChangePasswordPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-xl mx-auto space-y-6">
+    <div className="max-w-2xl space-y-6">
       {/* Header */}
       <div className="bg-white p-5 rounded-card border border-navy/10 shadow-sm flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">

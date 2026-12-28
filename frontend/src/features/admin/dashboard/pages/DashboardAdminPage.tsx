@@ -397,14 +397,14 @@ const GuruDashboardContent: React.FC<{ data: DashboardData; user?: { name?: stri
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <Link
-              to="/admin/cms?tab=news"
+              to="/guru/cms?tab=news"
               className="inline-flex items-center gap-2 px-4 py-2 bg-star text-navy font-bold text-xs rounded-control hover:bg-star/90 transition shadow-sm active:scale-95"
             >
               <PlusCircle size={15} />
               <span>+ Buat Berita Baru</span>
             </Link>
             <Link
-              to="/admin/cms?tab=galleries"
+              to="/guru/cms?tab=galleries"
               className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white font-semibold text-xs rounded-control transition border border-white/20 backdrop-blur-xs"
             >
               <FolderPlus size={15} />
@@ -428,7 +428,7 @@ const GuruDashboardContent: React.FC<{ data: DashboardData; user?: { name?: stri
             <p className="font-display font-bold text-3xl tabular-nums text-navy">{metrics.total_posts}</p>
             <p className="text-xs text-muted mt-1 font-medium">{metrics.published_posts} tayang · {metrics.draft_posts} draft</p>
           </div>
-          <Link to="/admin/cms?tab=news" className={LINK}>
+          <Link to="/guru/cms?tab=news" className={LINK}>
             <span>Kelola berita &amp; artikel</span>
             <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
@@ -446,7 +446,7 @@ const GuruDashboardContent: React.FC<{ data: DashboardData; user?: { name?: stri
             <p className="font-display font-bold text-3xl tabular-nums text-navy">{metrics.total_galleries}</p>
             <p className="text-xs text-muted mt-1 font-medium">Dokumentasi kegiatan sekolah</p>
           </div>
-          <Link to="/admin/cms?tab=galleries" className={LINK}>
+          <Link to="/guru/cms?tab=galleries" className={LINK}>
             <span>Kelola galeri media</span>
             <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
@@ -472,7 +472,7 @@ const GuruDashboardContent: React.FC<{ data: DashboardData; user?: { name?: stri
               {metrics.my_messages_unread > 0 ? 'Pesan baru belum dibalas' : 'Semua pesan tertangani'}
             </p>
           </div>
-          <Link to="/admin/pesan-kontak" className={LINK}>
+          <Link to="/guru/pesan-kontak" className={LINK}>
             <span>Buka pesan masuk ({metrics.my_messages_total})</span>
             <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
@@ -490,7 +490,7 @@ const GuruDashboardContent: React.FC<{ data: DashboardData; user?: { name?: stri
             <p className="font-display font-bold text-3xl tabular-nums text-navy">{metrics.my_activity_logs_count}</p>
             <p className="text-xs text-muted mt-1 font-medium">Riwayat tindakan audit akun</p>
           </div>
-          <Link to="/admin/log-aktivitas" className={LINK}>
+          <Link to="/guru/log-aktivitas" className={LINK}>
             <span>Lihat log aktivitas</span>
             <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
@@ -509,7 +509,7 @@ const GuruDashboardContent: React.FC<{ data: DashboardData; user?: { name?: stri
                 <p className="text-[0.9rem] text-muted">Daftar publikasi artikel informasi website yang dikelola.</p>
               </div>
               <Link
-                to="/admin/cms?tab=news"
+                to="/guru/cms?tab=news"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-primary text-white rounded-control hover:bg-primary/90 transition shadow-2xs"
               >
                 <PlusCircle size={14} />
@@ -569,7 +569,7 @@ const GuruDashboardContent: React.FC<{ data: DashboardData; user?: { name?: stri
                         </td>
                         <td className="py-3 px-3 text-right whitespace-nowrap">
                           <Link
-                            to="/admin/cms?tab=news"
+                            to="/guru/cms?tab=news"
                             className="inline-flex items-center gap-0.5 text-primary hover:underline font-bold text-xs"
                           >
                             <span>Kelola</span>
@@ -591,7 +591,7 @@ const GuruDashboardContent: React.FC<{ data: DashboardData; user?: { name?: stri
                   Mulai tulis artikel berita, pengumuman sekolah, atau liputan kegiatan pertama untuk ditampilkan di website yayasan.
                 </p>
                 <Link
-                  to="/admin/cms?tab=news"
+                  to="/guru/cms?tab=news"
                   className="inline-flex items-center gap-1.5 mt-4 px-3.5 py-1.5 bg-primary text-white text-xs font-semibold rounded-control hover:bg-primary/90 transition shadow-2xs"
                 >
                   <PlusCircle size={14} />
@@ -673,7 +673,7 @@ const GuruDashboardContent: React.FC<{ data: DashboardData; user?: { name?: stri
                 <p className="text-[0.9rem] text-muted">Album foto dan dokumentasi kegiatan yayasan pada landing page.</p>
               </div>
               <Link
-                to="/admin/cms?tab=galleries"
+                to="/guru/cms?tab=galleries"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-white border border-line text-ink rounded-control hover:bg-tint-50 transition shadow-2xs"
               >
                 <FolderPlus size={14} className="text-primary" />
@@ -713,7 +713,7 @@ const GuruDashboardContent: React.FC<{ data: DashboardData; user?: { name?: stri
                 <p className="font-semibold text-ink">Belum Ada Album Galeri</p>
                 <p className="text-muted mt-0.5">Unggah dokumentasi foto kegiatan sekolah untuk ditampilkan di galeri profil.</p>
                 <Link
-                  to="/admin/cms?tab=galleries"
+                  to="/guru/cms?tab=galleries"
                   className="inline-block mt-3 text-xs text-primary font-semibold hover:underline"
                 >
                   + Unggah Galeri Sekarang
@@ -735,7 +735,7 @@ const GuruDashboardContent: React.FC<{ data: DashboardData; user?: { name?: stri
                 </h2>
                 <p className="text-[0.82rem] text-muted">Aspirasi atau pertanyaan publik yang ditugaskan ke Anda.</p>
               </div>
-              <Link to="/admin/pesan-kontak" className="text-xs text-primary font-bold hover:underline flex items-center gap-0.5">
+              <Link to="/guru/pesan-kontak" className="text-xs text-primary font-bold hover:underline flex items-center gap-0.5">
                 <span>Lihat Semua</span>
                 <ChevronRight size={14} />
               </Link>
@@ -793,7 +793,7 @@ const GuruDashboardContent: React.FC<{ data: DashboardData; user?: { name?: stri
                 </h2>
                 <p className="text-[0.82rem] text-muted">Jejak tindakan audit akun Anda di sistem.</p>
               </div>
-              <Link to="/admin/log-aktivitas" className="text-xs text-primary font-bold hover:underline flex items-center gap-0.5">
+              <Link to="/guru/log-aktivitas" className="text-xs text-primary font-bold hover:underline flex items-center gap-0.5">
                 <span>Detail</span>
                 <ChevronRight size={14} />
               </Link>
@@ -838,7 +838,7 @@ const GuruDashboardContent: React.FC<{ data: DashboardData; user?: { name?: stri
             </h2>
             <div className="grid grid-cols-2 gap-2.5 text-xs">
               <Link
-                to="/admin/cms?tab=news"
+                to="/guru/cms?tab=news"
                 className="p-3 rounded-control bg-white border border-line hover:border-primary hover:shadow-2xs transition-all flex flex-col gap-1 text-ink group"
               >
                 <div className="w-7 h-7 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center mb-0.5 group-hover:scale-105 transition-transform">
@@ -848,7 +848,7 @@ const GuruDashboardContent: React.FC<{ data: DashboardData; user?: { name?: stri
                 <span className="text-[10px] text-muted">Artikel &amp; Edukasi</span>
               </Link>
               <Link
-                to="/admin/cms?tab=galleries"
+                to="/guru/cms?tab=galleries"
                 className="p-3 rounded-control bg-white border border-line hover:border-primary hover:shadow-2xs transition-all flex flex-col gap-1 text-ink group"
               >
                 <div className="w-7 h-7 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center mb-0.5 group-hover:scale-105 transition-transform">
@@ -858,7 +858,7 @@ const GuruDashboardContent: React.FC<{ data: DashboardData; user?: { name?: stri
                 <span className="text-[10px] text-muted">Album Dokumentasi</span>
               </Link>
               <Link
-                to="/admin/pesan-kontak"
+                to="/guru/pesan-kontak"
                 className="p-3 rounded-control bg-white border border-line hover:border-primary hover:shadow-2xs transition-all flex flex-col gap-1 text-ink group"
               >
                 <div className="w-7 h-7 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center mb-0.5 group-hover:scale-105 transition-transform">
@@ -868,7 +868,7 @@ const GuruDashboardContent: React.FC<{ data: DashboardData; user?: { name?: stri
                 <span className="text-[10px] text-muted">Aspirasi Publik</span>
               </Link>
               <Link
-                to="/admin/log-aktivitas"
+                to="/guru/log-aktivitas"
                 className="p-3 rounded-control bg-white border border-line hover:border-primary hover:shadow-2xs transition-all flex flex-col gap-1 text-ink group"
               >
                 <div className="w-7 h-7 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center mb-0.5 group-hover:scale-105 transition-transform">

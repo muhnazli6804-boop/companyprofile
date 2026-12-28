@@ -23,7 +23,7 @@ export const StaffHeader: React.FC<StaffHeaderProps> = ({
   pageTitle,
 }) => {
   return (
-    <header className="sticky top-0 z-20 bg-white border-b border-line min-h-14 flex items-center justify-between px-4 md:px-6 shadow-2xs">
+    <header className="sticky top-0 z-20 bg-white border-b border-line min-h-14 flex items-center gap-3 px-4 md:px-6 justify-between transition-colors">
       {/* Left side */}
       <div className="flex items-center gap-3">
         {/* Mobile Hamburger */}

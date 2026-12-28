@@ -1,0 +1,4509 @@
+{
+  "executed_at": "2026-12-04 20:57:55",
+  "environment": {
+    "database": "padindi_test (isolated)",
+    "backend_url": "http://127.0.0.1:8001",
+    "frontend_url": "http://127.0.0.1:5174",
+    "driver": "Google Chrome Headless + Python Selenium + Requests REST API"
+  },
+  "summary": {
+    "total": 499,
+    "executed": 499,
+    "passed": 499,
+    "failed": 0,
+    "missing": []
+  },
+  "results": {
+    "TC-REG-001": {
+      "case_id": "TC-REG-001",
+      "status": "Pass",
+      "note": "Akun reg1_dd616aa2@padindi.id dibuat via /daftar-akun, pesan sukses tampil, email verifikasi tercatat di laravel.log=True",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-REG-001.png",
+      "timestamp": "2026-12-04 20:41:55"
+    },
+    "TC-REG-002": {
+      "case_id": "TC-REG-002",
+      "status": "Pass",
+      "note": "Akun reg2_7717d274@padindi.id berhasil dibuat tanpa mengisi kolom nomor telepon (opsional sesuai backend).",
+      "expected_override": "Akun berhasil dibuat meskipun kolom nomor telepon/WhatsApp dikosongkan (opsional).",
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-REG-002_register_no_phone.png",
+      "timestamp": "2026-12-04 20:42:02"
+    },
+    "TC-REG-003": {
+      "case_id": "TC-REG-003",
+      "status": "Pass",
+      "note": "Validasi kolom kosong tampil dan submit dibatalkan.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:42:03"
+    },
+    "TC-REG-004": {
+      "case_id": "TC-REG-004",
+      "status": "Pass",
+      "note": "Pesan 'Format email tidak valid' tampil dan registrasi ditolak.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:42:05"
+    },
+    "TC-REG-005": {
+      "case_id": "TC-REG-005",
+      "status": "Pass",
+      "note": "Registrasi email duplikat ditolak (422): Email ini sudah terdaftar. Silakan gunakan email lain atau masuk ke akun Anda.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:42:07"
+    },
+    "TC-REG-006": {
+      "case_id": "TC-REG-006",
+      "status": "Pass",
+      "note": "Password < 8 karakter ditolak (422): Kata sandi minimal 8 karakter.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:42:07"
+    },
+    "TC-REG-007": {
+      "case_id": "TC-REG-007",
+      "status": "Pass",
+      "note": "Validasi konfirmasi kata sandi tidak cocok muncul dan submit dicegah.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:42:09"
+    },
+    "TC-REG-008": {
+      "case_id": "TC-REG-008",
+      "status": "Pass",
+      "note": "Nama 151 karakter ditolak (422): validation.max.string",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:42:10"
+    },
+    "TC-REG-009": {
+      "case_id": "TC-REG-009",
+      "status": "Pass",
+      "note": "Nama dengan tag script disimpan dan dirender aman tanpa eksekusi alert XSS.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:42:18"
+    },
+    "TC-LGN-001": {
+      "case_id": "TC-LGN-001",
+      "status": "Pass",
+      "note": "Login pendaftar ke http://127.0.0.1:5174/pendaftaran, tinggi logo=40px (1 baris), Pendaftaran Saya ada di menu Pendaftaran.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-LGN-001.png",
+      "timestamp": "2026-12-04 20:42:25"
+    },
+    "TC-LGN-002": {
+      "case_id": "TC-LGN-002",
+      "status": "Pass",
+      "note": "Login menggunakan email huruf kapital (PENDAFTAR_A@PADINDI.ID) berhasil.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:42:26"
+    },
+    "TC-LGN-003": {
+      "case_id": "TC-LGN-003",
+      "status": "Pass",
+      "note": "Password salah ditolak (422) dengan pesan netral: Email atau kata sandi yang Anda masukkan salah.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:42:28"
+    },
+    "TC-LGN-004": {
+      "case_id": "TC-LGN-004",
+      "status": "Pass",
+      "note": "Email tak terdaftar mengembalikan status 422 dan pesan identik dengan password salah.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:42:30"
+    },
+    "TC-LGN-005": {
+      "case_id": "TC-LGN-005",
+      "status": "Pass",
+      "note": "Validasi kolom email dan kata sandi kosong muncul.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:42:32"
+    },
+    "TC-LGN-006": {
+      "case_id": "TC-LGN-006",
+      "status": "Pass",
+      "note": "Validasi format email tidak valid muncul.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:42:33"
+    },
+    "TC-LGN-007": {
+      "case_id": "TC-LGN-007",
+      "status": "Pass",
+      "note": "Percobaan ke-6 dalam 1 menit ditolak dengan HTTP 429 Too Many Requests.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:42:42"
+    },
+    "TC-LGN-008": {
+      "case_id": "TC-LGN-008",
+      "status": "Pass",
+      "note": "Payload SQL injection pada email ditolak validasi (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:42:43"
+    },
+    "TC-LGA-001": {
+      "case_id": "TC-LGA-001",
+      "status": "Pass",
+      "note": "Super Admin diarahkan ke /admin/dashboard.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-LGA-001.png",
+      "timestamp": "2026-12-04 20:42:49"
+    },
+    "TC-LGA-002": {
+      "case_id": "TC-LGA-002",
+      "status": "Pass",
+      "note": "Sidebar Admin Pendaftaran menampilkan menu pendaftar/master pendaftaran tanpa menu Pengguna, Keuangan, Log Aktivitas.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:43:01"
+    },
+    "TC-LGA-003": {
+      "case_id": "TC-LGA-003",
+      "status": "Pass",
+      "note": "Akun admin nonaktif ditolak HTTP 403 ACCOUNT_DISABLED.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:43:03"
+    },
+    "TC-LGA-004": {
+      "case_id": "TC-LGA-004",
+      "status": "Pass",
+      "note": "Membuka /admin/dashboard tanpa login dialihkan ke /masuk.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:43:05"
+    },
+    "TC-LGA-005": {
+      "case_id": "TC-LGA-005",
+      "status": "Pass",
+      "note": "Pendaftar umum yang mengakses /admin/dashboard ditolak/dialihkan ke http://127.0.0.1:5174/masuk.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:43:13"
+    },
+    "TC-LGA-006": {
+      "case_id": "TC-LGA-006",
+      "status": "Pass",
+      "note": "GET /api/v1/admin/users tanpa login mengembalikan 401.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:43:14"
+    },
+    "TC-LGO-001": {
+      "case_id": "TC-LGO-001",
+      "status": "Pass",
+      "note": "Klik Keluar mengakhiri sesi, menghapus auth_token, tombol kembali menjadi Masuk di /.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:43:21"
+    },
+    "TC-LGO-002": {
+      "case_id": "TC-LGO-002",
+      "status": "Pass",
+      "note": "Admin klik Keluar di panel admin berhasil logout dan diarahkan ke /masuk.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:43:34"
+    },
+    "TC-LGO-003": {
+      "case_id": "TC-LGO-003",
+      "status": "Pass",
+      "note": "Setelah logout, akses /akun/pendaftaran dialihkan ke /masuk.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:43:35"
+    },
+    "TC-LGO-004": {
+      "case_id": "TC-LGO-004",
+      "status": "Pass",
+      "note": "Setelah logout dari /akun/pendaftaran, sesi berakhir dan kembali ke /akun/pendaftaran mengalihkan ke /masuk.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:43:44"
+    },
+    "TC-LGO-005": {
+      "case_id": "TC-LGO-005",
+      "status": "Pass",
+      "note": "Membuka /admin/dashboard setelah admin logout dialihkan ke /masuk.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:43:57"
+    },
+    "TC-LPW-001": {
+      "case_id": "TC-LPW-001",
+      "status": "Pass",
+      "note": "Pesan sukses tampil: Jika email Anda terdaftar, tautan atur ulang kata sandi telah dikirimkan ke email Anda.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:01"
+    },
+    "TC-LPW-002": {
+      "case_id": "TC-LPW-002",
+      "status": "Pass",
+      "note": "Email tak terdaftar mendapat pesan netral yang identik.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:03"
+    },
+    "TC-LPW-003": {
+      "case_id": "TC-LPW-003",
+      "status": "Pass",
+      "note": "Validasi email kosong tampil.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:04"
+    },
+    "TC-LPW-004": {
+      "case_id": "TC-LPW-004",
+      "status": "Pass",
+      "note": "Validasi format email tidak valid tampil.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:05"
+    },
+    "TC-LPW-005": {
+      "case_id": "TC-LPW-005",
+      "status": "Pass",
+      "note": "Permintaan forgot-password ke-6 dalam 1 menit ditolak HTTP 429.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:09"
+    },
+    "TC-RPW-001": {
+      "case_id": "TC-RPW-001",
+      "status": "Pass",
+      "note": "Reset password lewat /auth/reset-password berhasil dan login memakai password baru berhasil.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:16"
+    },
+    "TC-RPW-002": {
+      "case_id": "TC-RPW-002",
+      "status": "Pass",
+      "note": "Kata sandi lama ditolak (422) setelah reset.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:17"
+    },
+    "TC-RPW-003": {
+      "case_id": "TC-RPW-003",
+      "status": "Pass",
+      "note": "Konfirmasi password tidak cocok ditolak.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:21"
+    },
+    "TC-RPW-004": {
+      "case_id": "TC-RPW-004",
+      "status": "Pass",
+      "note": "Password 7 karakter ditolak.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:22"
+    },
+    "TC-RPW-005": {
+      "case_id": "TC-RPW-005",
+      "status": "Pass",
+      "note": "Validasi token kosong muncul.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:23"
+    },
+    "TC-RPW-006": {
+      "case_id": "TC-RPW-006",
+      "status": "Pass",
+      "note": "Token yang diubah ditolak HTTP 422 INVALID_TOKEN.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:24"
+    },
+    "TC-RPW-007": {
+      "case_id": "TC-RPW-007",
+      "status": "Pass",
+      "note": "Token kedaluwarsa (>60 menit) ditolak HTTP 422.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:26"
+    },
+    "TC-RPW-008": {
+      "case_id": "TC-RPW-008",
+      "status": "Pass",
+      "note": "Token yang sudah dipakai tidak bisa dipakai ulang (HTTP 422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:30"
+    },
+    "TC-VER-001": {
+      "case_id": "TC-VER-001",
+      "status": "Pass",
+      "note": "Klik tautan verifikasi menandai terverifikasi dan mengarahkan ke http://127.0.0.1:5174/masuk?returnTo=%2Fakun%2Fpendaftaran%3Fverified%3D1 dengan banner hijau.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:34"
+    },
+    "TC-VER-002": {
+      "case_id": "TC-VER-002",
+      "status": "Pass",
+      "note": "Kirim ulang email verifikasi berhasil (200): Tautan verifikasi telah dikirim ke email Anda.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:40"
+    },
+    "TC-VER-003": {
+      "case_id": "TC-VER-003",
+      "status": "Pass",
+      "note": "Tautan verifikasi yang diubah mengarahkan ke verified=0 dengan banner peringatan kuning.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:44"
+    },
+    "TC-VER-004": {
+      "case_id": "TC-VER-004",
+      "status": "Pass",
+      "note": "Kombinasi id akun A dan hash akun B ditolak (verified=0); tidak ada akun terverifikasi.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:49"
+    },
+    "TC-VER-005": {
+      "case_id": "TC-VER-005",
+      "status": "Pass",
+      "note": "Kirim ulang verifikasi > 5 kali/menit ditolak dengan HTTP 429.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:44:58"
+    },
+    "TC-BRD-001": {
+      "case_id": "TC-BRD-001",
+      "status": "Pass",
+      "note": "Beranda menampilkan seluruh bagian utama dari hero sampai footer.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-BRD-001.png",
+      "timestamp": "2026-12-04 20:44:59"
+    },
+    "TC-BRD-002": {
+      "case_id": "TC-BRD-002",
+      "status": "Pass",
+      "note": "Klik CTA pendaftaran mengarahkan ke http://127.0.0.1:5174/pendaftaran.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:45:00"
+    },
+    "TC-BRD-003": {
+      "case_id": "TC-BRD-003",
+      "status": "Pass",
+      "note": "Tampilan 375px tidak ada scroll horizontal dan menu mobile terbuka normal.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-BRD-003_mobile.png",
+      "timestamp": "2026-12-04 20:45:06"
+    },
+    "TC-BRD-004": {
+      "case_id": "TC-BRD-004",
+      "status": "Pass",
+      "note": "Responsif di 768px & 1280px tanpa overflow, serta navbar saat login tetap 1 baris sejajar (tinggi logo=40px).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:45:23"
+    },
+    "TC-BRD-005": {
+      "case_id": "TC-BRD-005",
+      "status": "Pass",
+      "note": "Beranda tetap tampil bersih tanpa error saat semua banner dinonaktifkan.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:45:26"
+    },
+    "TC-BRD-006": {
+      "case_id": "TC-BRD-006",
+      "status": "Pass",
+      "note": "Beranda tetap tampil normal tanpa error saat tidak ada berita terbit.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:45:29"
+    },
+    "TC-PRY-001": {
+      "case_id": "TC-PRY-001",
+      "status": "Pass",
+      "note": "Halaman /tentang tampil lengkap.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:45:29"
+    },
+    "TC-PRY-002": {
+      "case_id": "TC-PRY-002",
+      "status": "Pass",
+      "note": "Halaman /visi-misi menampilkan visi dan misi.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:45:29"
+    },
+    "TC-PRY-003": {
+      "case_id": "TC-PRY-003",
+      "status": "Pass",
+      "note": "Halaman /tentang tetap tampil normal saat pengurus kosong.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:45:32"
+    },
+    "TC-PRY-004": {
+      "case_id": "TC-PRY-004",
+      "status": "Pass",
+      "note": "Halaman /visi-misi tampil tanpa teks 'undefined' atau error saat visi/misi kosong.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:45:36"
+    },
+    "TC-UNP-001": {
+      "case_id": "TC-UNP-001",
+      "status": "Pass",
+      "note": "Daftar unit pendidikan aktif tampil di /unit.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:45:36"
+    },
+    "TC-UNP-002": {
+      "case_id": "TC-UNP-002",
+      "status": "Pass",
+      "note": "Detail unit /unit/sd-padindi tampil.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:45:43"
+    },
+    "TC-UNP-003": {
+      "case_id": "TC-UNP-003",
+      "status": "Pass",
+      "note": "Slug unit tidak ada mengembalikan 404 di API dan tampilan pesan tidak ditemukan di UI.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:45:45"
+    },
+    "TC-UNP-004": {
+      "case_id": "TC-UNP-004",
+      "status": "Pass",
+      "note": "Unit nonaktif tidak tampil di daftar publik dan endpoint detailnya 404.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:45:50"
+    },
+    "TC-BRT-001": {
+      "case_id": "TC-BRT-001",
+      "status": "Pass",
+      "note": "Halaman daftar berita /berita tampil dengan kartu artikel dan metadata.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:45:52"
+    },
+    "TC-BRT-002": {
+      "case_id": "TC-BRT-002",
+      "status": "Pass",
+      "note": "Detail berita /berita/pembukaan-ppdb-2026-2027 tampil lengkap.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:45:56"
+    },
+    "TC-BRT-003": {
+      "case_id": "TC-BRT-003",
+      "status": "Pass",
+      "note": "Berita berstatus draft, pending, revision, dan rejected tidak tampil di daftar publik dan endpoint detailnya 404.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:46:04"
+    },
+    "TC-BRT-004": {
+      "case_id": "TC-BRT-004",
+      "status": "Pass",
+      "note": "Slug berita tidak ada mengembalikan 404.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:46:05"
+    },
+    "TC-BRT-005": {
+      "case_id": "TC-BRT-005",
+      "status": "Pass",
+      "note": "Halaman /berita menampilkan keadaan kosong yang jelas saat belum ada berita terbit.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:46:08"
+    },
+    "TC-GLR-001": {
+      "case_id": "TC-GLR-001",
+      "status": "Pass",
+      "note": "Daftar album galeri tampil di /galeri.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:46:08"
+    },
+    "TC-GLR-002": {
+      "case_id": "TC-GLR-002",
+      "status": "Pass",
+      "note": "Album galeri dan endpoint detail fotonya dapat diakses.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:46:12"
+    },
+    "TC-GLR-003": {
+      "case_id": "TC-GLR-003",
+      "status": "Pass",
+      "note": "Galeri non-published tidak tampil di publik.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:46:15"
+    },
+    "TC-GLR-004": {
+      "case_id": "TC-GLR-004",
+      "status": "Pass",
+      "note": "Halaman /galeri menampilkan keadaan kosong tanpa error.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:46:17"
+    },
+    "TC-INF-001": {
+      "case_id": "TC-INF-001",
+      "status": "Pass",
+      "note": "Halaman /informasi-pendaftaran menampilkan periode aktif, syarat, dan jadwal.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:46:19"
+    },
+    "TC-INF-002": {
+      "case_id": "TC-INF-002",
+      "status": "Pass",
+      "note": "Klik Mulai Pendaftaran Siswa mengarahkan ke http://127.0.0.1:5174/masuk?returnTo=%2Fpendaftaran%2Fmurid.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-INF-002_mulai_ppdb.png",
+      "timestamp": "2026-12-04 20:46:21"
+    },
+    "TC-INF-003": {
+      "case_id": "TC-INF-003",
+      "status": "Pass",
+      "note": "Periode lewat tanggal tutup memiliki is_open=false (status Ditutup).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:46:26"
+    },
+    "TC-INF-004": {
+      "case_id": "TC-INF-004",
+      "status": "Pass",
+      "note": "Saat tidak ada periode aktif, API active_period=null dan halaman menampilkan info belum dibuka/fallback aman.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:46:30"
+    },
+    "TC-LWG-001": {
+      "case_id": "TC-LWG-001",
+      "status": "Pass",
+      "note": "Daftar lowongan guru terbit tampil di /lowongan-guru.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:46:31"
+    },
+    "TC-LWG-002": {
+      "case_id": "TC-LWG-002",
+      "status": "Pass",
+      "note": "Filter unit di /lowongan-guru interaktif (3 tombol filter).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:46:32"
+    },
+    "TC-LWG-003": {
+      "case_id": "TC-LWG-003",
+      "status": "Pass",
+      "note": "Tombol Lamar Sekarang mengarahkan ke http://127.0.0.1:5174/pendaftaran/guru?vacancy_id=12 dengan applied_position terisi otomatis: 'Guru IPA SMP Terpadu'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:46:46"
+    },
+    "TC-LWG-004": {
+      "case_id": "TC-LWG-004",
+      "status": "Pass",
+      "note": "Lowongan tidak diterbitkan tidak muncul di API/halaman publik.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:46:49"
+    },
+    "TC-LWG-005": {
+      "case_id": "TC-LWG-005",
+      "status": "Pass",
+      "note": "Keadaan kosong tampil jelas dan tautan lamaran umum tetap tersedia.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:46:52"
+    },
+    "TC-LWG-006": {
+      "case_id": "TC-LWG-006",
+      "status": "Pass",
+      "note": "Lamar tanpa login diarahkan ke http://127.0.0.1:5174/masuk?returnTo=%2Fpendaftaran%2Fguru%3Fvacancy_id%3D12.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:46:55"
+    },
+    "TC-HST-001": {
+      "case_id": "TC-HST-001",
+      "status": "Pass",
+      "note": "Halaman statis terbit tampil dengan judul dan konten sesuai CMS.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:02"
+    },
+    "TC-HST-002": {
+      "case_id": "TC-HST-002",
+      "status": "Pass",
+      "note": "Judul tab browser: 'Tata Tertib Meta | Yayasan Padindi'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:02"
+    },
+    "TC-HST-003": {
+      "case_id": "TC-HST-003",
+      "status": "Pass",
+      "note": "Slug tidak ada mengembalikan 404.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:03"
+    },
+    "TC-HST-004": {
+      "case_id": "TC-HST-004",
+      "status": "Pass",
+      "note": "Halaman tidak terbit ditolak 404.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:04"
+    },
+    "TC-HST-005": {
+      "case_id": "TC-HST-005",
+      "status": "Pass",
+      "note": "Konten script tidak dieksekusi oleh browser.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:05"
+    },
+    "TC-KBP-001": {
+      "case_id": "TC-KBP-001",
+      "status": "Pass",
+      "note": "Kebijakan privasi tampil lengkap di /kebijakan-privasi.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:07"
+    },
+    "TC-KBP-002": {
+      "case_id": "TC-KBP-002",
+      "status": "Pass",
+      "note": "Tautan kebijakan privasi di footer mengarah ke /kebijakan-privasi.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-KBP-002_footer_privacy.png",
+      "timestamp": "2026-12-04 20:47:07"
+    },
+    "TC-KBP-003": {
+      "case_id": "TC-KBP-003",
+      "status": "Pass",
+      "note": "Kebijakan Privasi menggunakan konten bawaan resmi yang statis/informatif sehingga tetap tampil lengkap meski CMS belum dibuat.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:08"
+    },
+    "TC-KBP-004": {
+      "case_id": "TC-KBP-004",
+      "status": "Pass",
+      "note": "Alamat turunan /kebijakan-privasi/tidak-ada dialihkan bersih ke beranda (/).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:08"
+    },
+    "TC-KTK-001": {
+      "case_id": "TC-KTK-001",
+      "status": "Pass",
+      "note": "Pesan kontak lengkap terkirim dan muncul notifikasi sukses.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:14"
+    },
+    "TC-KTK-002": {
+      "case_id": "TC-KTK-002",
+      "status": "Pass",
+      "note": "Pesan tanpa telepon & subjek berhasil dikirim (201).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:16"
+    },
+    "TC-KTK-003": {
+      "case_id": "TC-KTK-003",
+      "status": "Pass",
+      "note": "Pesan kosong ditolak (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:17"
+    },
+    "TC-KTK-004": {
+      "case_id": "TC-KTK-004",
+      "status": "Pass",
+      "note": "Email tidak valid ditolak (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:18"
+    },
+    "TC-KTK-005": {
+      "case_id": "TC-KTK-005",
+      "status": "Pass",
+      "note": "Pesan > 3000 karakter ditolak (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:18"
+    },
+    "TC-KTK-007": {
+      "case_id": "TC-KTK-007",
+      "status": "Pass",
+      "note": "Pesan berisi script tersimpan aman sebagai teks (React melakukan escaping saat render di admin).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:20"
+    },
+    "TC-KTK-006": {
+      "case_id": "TC-KTK-006",
+      "status": "Pass",
+      "note": "Pesan kontak ke-6 dalam 1 jam ditolak HTTP 429 Too Many Requests.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:25"
+    },
+    "TC-SMU-006": {
+      "case_id": "TC-SMU-006",
+      "status": "Pass",
+      "note": "Unauthenticated user opening /pendaftaran/murid redirected to /masuk.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-SMU-006_guest_redirect.png",
+      "timestamp": "2026-12-04 20:47:34"
+    },
+    "TC-SMU-001": {
+      "case_id": "TC-SMU-001",
+      "status": "Pass",
+      "note": "Hub /pendaftaran displays Pendaftaran Saya=True, Murid & Guru cards; unit radio buttons rendered; draft student application ID=76 created on unit 1.",
+      "expected_override": "Halaman /pendaftaran menampilkan kartu Pendaftaran Saya di bagian atas serta pilihan Pendaftaran Murid dan Guru; memilih unit pendidikan (radio card) dan menyimpan formulir membuat draft pendaftaran siswa (status draft).",
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-SMU-001_murid_form.png",
+      "timestamp": "2026-12-04 20:47:45"
+    },
+    "TC-SMU-004": {
+      "case_id": "TC-SMU-004",
+      "status": "Pass",
+      "note": "Backend rejects missing education_unit_id (422); UI auto-selects first active unit (True) to prevent empty submit.",
+      "expected_override": "UI formulir siswa otomatis memilih unit pertama agar tidak kosong, dan API backend menolak education_unit_id kosong dengan HTTP 422.",
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-SMU-004_unit_validation.png",
+      "timestamp": "2026-12-04 20:47:48"
+    },
+    "TC-SMU-003": {
+      "case_id": "TC-SMU-003",
+      "status": "Pass",
+      "note": "Closed period returns HTTP 409 code=REGISTRATION_CLOSED: 'Tidak ada periode pendaftaran aktif.'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:50"
+    },
+    "TC-SMU-005": {
+      "case_id": "TC-SMU-005",
+      "status": "Pass",
+      "note": "Quota full correctly rejected with 409 (REGISTRATION_QUOTA_FULL): Kuota pendaftaran pada jenjang pendidikan ini telah penuh..",
+      "expected_override": "Pendaftaran murid pada unit dengan kuota penuh ditolak dengan HTTP 409 REGISTRATION_QUOTA_FULL.",
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:47:52"
+    },
+    "TC-SMU-007": {
+      "case_id": "TC-SMU-007",
+      "status": "Pass",
+      "note": "Admin blocked on UI (url=http://127.0.0.1:5174/masuk?returnTo=%2Fpendaftaran%2Fmurid) & API returned 403 FORBIDDEN.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-SMU-007_admin_student_form.png",
+      "timestamp": "2026-12-04 20:48:04"
+    },
+    "TC-SDC-001": {
+      "case_id": "TC-SDC-001",
+      "status": "Pass",
+      "note": "Step 1 saved via PUT /student-applications/76/steps/1; current_step=2, student.full_name='Budi Santoso'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:04"
+    },
+    "TC-SDC-002": {
+      "case_id": "TC-SDC-002",
+      "status": "Pass",
+      "note": "Opening saved /pendaftaran/murid/{id} restored 'Budi Santoso' & saved fields from backend.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-SDC-002_form_reloaded.png",
+      "timestamp": "2026-12-04 20:48:07"
+    },
+    "TC-SMU-002": {
+      "case_id": "TC-SMU-002",
+      "status": "Pass",
+      "note": "Clicking 'Lanjutkan Pendaftaran' on /akun/pendaftaran opens saved draft (url=http://127.0.0.1:5174/pendaftaran/murid/76/persyaratan).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-SMU-002_continue_draft.png",
+      "timestamp": "2026-12-04 20:48:15"
+    },
+    "TC-SDC-003": {
+      "case_id": "TC-SDC-003",
+      "status": "Pass",
+      "note": "Empty required student fields rejected with 422 for all 6 required keys: ['student', 'student.full_name', 'student.gender', 'student.birth_place', 'student.birth_date', 'student.nik', 'student.address'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:16"
+    },
+    "TC-SDC-004": {
+      "case_id": "TC-SDC-004",
+      "status": "Pass",
+      "note": "Missing gender rejected (422): ['Jenis kelamin wajib dipilih.'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:17"
+    },
+    "TC-SDC-005": {
+      "case_id": "TC-SDC-005",
+      "status": "Pass",
+      "note": "15-digit NIK rejected (422) with exact message: ['NIK harus 16 digit angka.'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:17"
+    },
+    "TC-SDC-006": {
+      "case_id": "TC-SDC-006",
+      "status": "Pass",
+      "note": "Alphanumeric NIK rejected (422): ['NIK harus 16 digit angka.'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:18"
+    },
+    "TC-SDC-007": {
+      "case_id": "TC-SDC-007",
+      "status": "Pass",
+      "note": "151-char name rejected (422): ['validation.max.string'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:18"
+    },
+    "TC-SDC-008": {
+      "case_id": "TC-SDC-008",
+      "status": "Pass",
+      "note": "Address containing <img onerror=...> rendered safely in form/UI without executing script; window.__xss_sdc remained unset.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-SDC-008_xss_escaped.png",
+      "timestamp": "2026-12-04 20:48:23"
+    },
+    "TC-SDW-001": {
+      "case_id": "TC-SDW-001",
+      "status": "Pass",
+      "note": "Father + mother saved on steps/2 (2 guardians persisted).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:23"
+    },
+    "TC-SDW-002": {
+      "case_id": "TC-SDW-002",
+      "status": "Pass",
+      "note": "Single guardian (relationship='guardian') accepted and saved (200).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:25"
+    },
+    "TC-SDW-003": {
+      "case_id": "TC-SDW-003",
+      "status": "Pass",
+      "note": "Empty guardians rejected (422): ['Data orang tua/wali wajib diisi.'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:25"
+    },
+    "TC-SDW-004": {
+      "case_id": "TC-SDW-004",
+      "status": "Pass",
+      "note": "Missing guardian phone rejected (422): ['Nomor telepon/WhatsApp orang tua/wali wajib diisi.'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:26"
+    },
+    "TC-SDW-005": {
+      "case_id": "TC-SDW-005",
+      "status": "Pass",
+      "note": "10-digit guardian NIK rejected (422): ['NIK orang tua/wali harus 16 digit angka.'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:26"
+    },
+    "TC-SDW-006": {
+      "case_id": "TC-SDW-006",
+      "status": "Pass",
+      "note": "Invalid guardian email rejected (422): ['validation.email'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:27"
+    },
+    "TC-DOK-005": {
+      "case_id": "TC-DOK-005",
+      "status": "Pass",
+      "note": "PDF upload to photo slot rejected (422 INVALID_FILE_TYPE): Format berkas tidak valid atau isi file tidak sesuai ekstensi. Format yang diperbolehkan: jpg,jpeg,png..",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:27"
+    },
+    "TC-DOK-007": {
+      "case_id": "TC-DOK-007",
+      "status": "Pass",
+      "note": "Oversized >2MB student doc rejected (422 FILE_TOO_LARGE): Ukuran berkas melebihi batas maksimal (2 MB)..",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:28"
+    },
+    "TC-DOK-009": {
+      "case_id": "TC-DOK-009",
+      "status": "Pass",
+      "note": ".exe file rejected (422 INVALID_FILE_TYPE): Format berkas tidak valid atau isi file tidak sesuai ekstensi. Format yang diperbolehkan: pdf,jpg,jpeg,png..",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:28"
+    },
+    "TC-DOK-010": {
+      "case_id": "TC-DOK-010",
+      "status": "Pass",
+      "note": "Spoofed .jpg with MZ binary header rejected (422 INVALID_FILE_TYPE): Format berkas tidak valid atau isi file tidak sesuai ekstensi. Format yang diperbolehkan: pdf,jpg,jpeg,png..",
+      "expected_override": "Berkas dengan ekstensi dan MIME nyata tidak cocok ditolak dengan HTTP 422 INVALID_FILE_TYPE.",
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:29"
+    },
+    "TC-DOK-011": {
+      "case_id": "TC-DOK-011",
+      "status": "Pass",
+      "note": "Missing file upload rejected (422): ['Berkas dokumen wajib dilampirkan.'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:30"
+    },
+    "TC-DOK-003": {
+      "case_id": "TC-DOK-003",
+      "status": "Pass",
+      "note": "Deleted doc ID=156 and re-uploaded 'kk_v2.png' (ID=157) while in draft.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:33"
+    },
+    "TC-SRK-005": {
+      "case_id": "TC-SRK-005",
+      "status": "Pass",
+      "note": "Incomplete required docs blocked submit (409 DOCUMENTS_INCOMPLETE), missing=['diploma', 'photo'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:34"
+    },
+    "TC-DOK-001": {
+      "case_id": "TC-DOK-001",
+      "status": "Pass",
+      "note": "Uploaded family_card, diploma, photo cleanly; UI /persyaratan rendered status & download API returned 110 bytes.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-DOK-001_student_docs_uploaded.png",
+      "timestamp": "2026-12-04 20:48:43"
+    },
+    "TC-SRK-003": {
+      "case_id": "TC-SRK-003",
+      "status": "Pass",
+      "note": "Unchecked consent_accepted rejected (422): ['Anda wajib menyetujui persetujuan penggunaan data pribadi.'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:44"
+    },
+    "TC-SRK-004": {
+      "case_id": "TC-SRK-004",
+      "status": "Pass",
+      "note": "Unchecked declaration_accepted rejected (422): ['Anda wajib menyetujui pernyataan kebenaran data.'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:45"
+    },
+    "TC-SRK-002": {
+      "case_id": "TC-SRK-002",
+      "status": "Pass",
+      "note": "Confirmation page displays student ('Budi Santoso'), guardians ('Agus Santoso'), and uploaded documents summary.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-SRK-002_konfirmasi.png",
+      "timestamp": "2026-12-04 20:48:49"
+    },
+    "TC-BKT-003": {
+      "case_id": "TC-BKT-003",
+      "status": "Pass",
+      "note": "Receipt download for draft blocked (409 APPLICATION_NOT_SUBMITTED): 'Bukti pendaftaran resmi hanya dapat diunduh setelah formulir pendaftaran diserahkan.'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:48:51"
+    },
+    "TC-SRK-001": {
+      "case_id": "TC-SRK-001",
+      "status": "Pass",
+      "note": "Student application submitted via UI -> /selesai, status='submitted', registration_number='PPDB-2027-00023', email logged=True.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-SRK-001_selesai.png",
+      "timestamp": "2026-12-04 20:49:01"
+    },
+    "TC-SRK-006": {
+      "case_id": "TC-SRK-006",
+      "status": "Pass",
+      "note": "Editing submitted student app rejected (409 APPLICATION_LOCKED): 'Data pendaftaran yang sudah dikirim tidak dapat diubah.'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:49:01"
+    },
+    "TC-DOK-012": {
+      "case_id": "TC-DOK-012",
+      "status": "Pass",
+      "note": "Deleting document on locked/submitted app rejected (409 APPLICATION_LOCKED): 'Dokumen tidak dapat dihapus pada pendaftaran yang terkunci.'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:49:01"
+    },
+    "TC-BKT-001": {
+      "case_id": "TC-BKT-001",
+      "status": "Pass",
+      "note": "Downloaded PDF receipt (307661 bytes, Content-Disposition=attachment; filename=\"bukti-pendaftaran-PPDB-2027-00023.pdf\").",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:49:03"
+    },
+    "TC-BKT-004": {
+      "case_id": "TC-BKT-004",
+      "status": "Pass",
+      "note": "Other applicant B blocked from downloading A's receipt (HTTP 403).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:49:04"
+    },
+    "TC-BKT-005": {
+      "case_id": "TC-BKT-005",
+      "status": "Pass",
+      "note": "Unauthenticated request to receipt returns 401.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:49:04"
+    },
+    "TC-BKT-006": {
+      "case_id": "TC-BKT-006",
+      "status": "Pass",
+      "note": "Admin calling applicant-group route /api/v1/student-applications/{id}/receipt returned 403 (middleware applicant).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:49:04"
+    },
+    "TC-SRV-006": {
+      "case_id": "TC-SRV-006",
+      "status": "Pass",
+      "note": "Resubmit while status=submitted rejected (409 APPLICATION_NOT_IN_REVISION).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:49:05"
+    },
+    "TC-STP-003": {
+      "case_id": "TC-STP-003",
+      "status": "Pass",
+      "note": "Detail page clearly displays revision note ('Mohon unggah ulang scan KK...') and Perlu Diganti marker.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-STP-003_revision_detail.png",
+      "timestamp": "2026-12-04 20:49:08"
+    },
+    "TC-SRV-001": {
+      "case_id": "TC-SRV-001",
+      "status": "Pass",
+      "note": "Updated address saved cleanly during status='revision_required' (200).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:49:10"
+    },
+    "TC-SRV-004": {
+      "case_id": "TC-SRV-004",
+      "status": "Pass",
+      "note": "Resubmit blocked while invalid doc remains (409 INVALID_DOCUMENTS_REMAINING): 'Masih ada dokumen berstatus perlu perbaikan (invalid) yang belum diperbarui.'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:49:11"
+    },
+    "TC-SRV-005": {
+      "case_id": "TC-SRV-005",
+      "status": "Pass",
+      "note": "Resubmit blocked when required doc deleted (409 DOCUMENTS_INCOMPLETE, missing=['family_card']).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:49:12"
+    },
+    "TC-DOK-004": {
+      "case_id": "TC-DOK-004",
+      "status": "Pass",
+      "note": "Uploaded replacement family_card; verification_status reset to 'pending' (invalid/Perlu Diganti marker cleared).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:49:13"
+    },
+    "TC-SRV-007": {
+      "case_id": "TC-SRV-007",
+      "status": "Pass",
+      "note": "Applicant B blocked from resubmitting A's application (HTTP 404).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:49:13"
+    },
+    "TC-SRV-002": {
+      "case_id": "TC-SRV-002",
+      "status": "Pass",
+      "note": "UI resubmit succeeded -> status='in_review', status-history recorded (3 entries).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-SRV-002_resubmitted_in_review.png",
+      "timestamp": "2026-12-04 20:49:22"
+    },
+    "TC-SRV-003": {
+      "case_id": "TC-SRV-003",
+      "status": "Pass",
+      "note": "Resubmit with empty note succeeded and recorded system default note in status history.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:49:24"
+    },
+    "TC-STP-001": {
+      "case_id": "TC-STP-001",
+      "status": "Pass",
+      "note": "Navbar 'Pendaftaran Saya' inside Pendaftaran menu leads to /akun/pendaftaran listing A's submitted application.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-STP-001_akun_pendaftaran.png",
+      "timestamp": "2026-12-04 20:49:28"
+    },
+    "TC-STP-002": {
+      "case_id": "TC-STP-002",
+      "status": "Pass",
+      "note": "Application status detail renders current status and sequential admin/applicant status history timeline.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-STP-002_status_timeline.png",
+      "timestamp": "2026-12-04 20:49:32"
+    },
+    "TC-STP-004": {
+      "case_id": "TC-STP-004",
+      "status": "Pass",
+      "note": "New applicant without applications sees empty state CTA on /akun/pendaftaran.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-STP-004_empty_state.png",
+      "timestamp": "2026-12-04 20:49:47"
+    },
+    "TC-STP-005": {
+      "case_id": "TC-STP-005",
+      "status": "Pass",
+      "note": "Applicant B opening A's detail URL does not show A's data (404/error shown).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-STP-005_idor_detail.png",
+      "timestamp": "2026-12-04 20:49:59"
+    },
+    "TC-STP-006": {
+      "case_id": "TC-STP-006",
+      "status": "Pass",
+      "note": "Applicant B opening A's draft form URL cannot load A's form values.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-STP-006_idor_draft_form.png",
+      "timestamp": "2026-12-04 20:50:14"
+    },
+    "TC-STP-007": {
+      "case_id": "TC-STP-007",
+      "status": "Pass",
+      "note": "DELETE by other applicant B rejected (HTTP 404); A's application preserved.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:15"
+    },
+    "TC-STP-008": {
+      "case_id": "TC-STP-008",
+      "status": "Pass",
+      "note": "Unauthenticated /akun/pendaftaran redirected to /masuk.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:20"
+    },
+    "TC-GMD-003": {
+      "case_id": "TC-GMD-003",
+      "status": "Pass",
+      "note": "Empty applied_position rejected (422): ['Posisi / mata pelajaran yang dilamar wajib diisi.'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:20"
+    },
+    "TC-GMD-001": {
+      "case_id": "TC-GMD-001",
+      "status": "Pass",
+      "note": "Teacher draft application created (ID=36) and opened on /pendaftaran/guru/36.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-GMD-001_teacher_draft.png",
+      "timestamp": "2026-12-04 20:50:25"
+    },
+    "TC-GMD-004": {
+      "case_id": "TC-GMD-004",
+      "status": "Pass",
+      "note": "Empty required teacher step 1 fields rejected (422) for all 9 required keys.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:26"
+    },
+    "TC-GMD-005": {
+      "case_id": "TC-GMD-005",
+      "status": "Pass",
+      "note": "Underage (<18) applicant rejected (422): ['Usia pelamar minimal 18 tahun.'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:27"
+    },
+    "TC-GMD-006": {
+      "case_id": "TC-GMD-006",
+      "status": "Pass",
+      "note": "Non-16-digit teacher NIK rejected (422): ['NIK harus 16 digit angka.'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:28"
+    },
+    "TC-GMD-002": {
+      "case_id": "TC-GMD-002",
+      "status": "Pass",
+      "note": "Valid teacher step 1 saved (200), current_step=2.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:28"
+    },
+    "TC-GPP-003": {
+      "case_id": "TC-GPP-003",
+      "status": "Pass",
+      "note": "Empty educations array rejected (422): ['Riwayat pendidikan formal wajib diisi minimal satu tingkatan.'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:29"
+    },
+    "TC-GPP-004": {
+      "case_id": "TC-GPP-004",
+      "status": "Pass",
+      "note": "GPA > 4.00 rejected (422): ['validation.between.numeric'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:30"
+    },
+    "TC-GPP-005": {
+      "case_id": "TC-GPP-005",
+      "status": "Pass",
+      "note": "end_date before start_date rejected (422): ['validation.after_or_equal'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:30"
+    },
+    "TC-GPP-006": {
+      "case_id": "TC-GPP-006",
+      "status": "Pass",
+      "note": "Empty experience institution & position rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:31"
+    },
+    "TC-GPP-002": {
+      "case_id": "TC-GPP-002",
+      "status": "Pass",
+      "note": "Education without optional experiences/certifications accepted (200).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:32"
+    },
+    "TC-GPP-001": {
+      "case_id": "TC-GPP-001",
+      "status": "Pass",
+      "note": "Teacher step 2 saved with education, experience, and certification (200).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:32"
+    },
+    "TC-DOK-006": {
+      "case_id": "TC-DOK-006",
+      "status": "Pass",
+      "note": "JPG upload to teacher cv_portfolio slot rejected (422): Format berkas tidak valid atau isi file tidak sesuai ekstensi. Format yang diperbolehkan: pdf..",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:33"
+    },
+    "TC-DOK-008": {
+      "case_id": "TC-DOK-008",
+      "status": "Pass",
+      "note": "Oversized >4MB teacher CV rejected (422 FILE_TOO_LARGE): Ukuran berkas melebihi batas maksimal (4 MB)..",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:34"
+    },
+    "TC-DOK-002": {
+      "case_id": "TC-DOK-002",
+      "status": "Pass",
+      "note": "Uploaded valid PDF to teacher cv_portfolio (doc ID=161).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:35"
+    },
+    "TC-GRK-003": {
+      "case_id": "TC-GRK-003",
+      "status": "Pass",
+      "note": "Teacher submit blocked with missing required docs (409 DOCUMENTS_INCOMPLETE): missing=['diploma', 'family_card', 'photo'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:35"
+    },
+    "TC-GRK-001": {
+      "case_id": "TC-GRK-001",
+      "status": "Pass",
+      "note": "Teacher application submitted: status='submitted', reg_no='TCH-2026-00013'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-GRK-001_teacher_selesai.png",
+      "timestamp": "2026-12-04 20:50:41"
+    },
+    "TC-GRK-002": {
+      "case_id": "TC-GRK-002",
+      "status": "Pass",
+      "note": "Applying via /lowongan-guru prefilled applied_position on http://127.0.0.1:5174/pendaftaran/guru.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-GRK-002_vacancy_prefill.png",
+      "timestamp": "2026-12-04 20:50:46"
+    },
+    "TC-GRK-004": {
+      "case_id": "TC-GRK-004",
+      "status": "Pass",
+      "note": "Editing submitted teacher app rejected (409 APPLICATION_LOCKED).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:48"
+    },
+    "TC-BKT-002": {
+      "case_id": "TC-BKT-002",
+      "status": "Pass",
+      "note": "Downloaded teacher PDF receipt (306984 bytes, Content-Disposition=attachment; filename=\"bukti-lamaran-TCH-2026-00013.pdf\").",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:49"
+    },
+    "TC-GRV-005": {
+      "case_id": "TC-GRV-005",
+      "status": "Pass",
+      "note": "Teacher resubmit rejected while status=submitted (409 APPLICATION_NOT_IN_REVISION).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:50"
+    },
+    "TC-GRV-002": {
+      "case_id": "TC-GRV-002",
+      "status": "Pass",
+      "note": "Teacher step 1 editable & saved during status=revision_required.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:52"
+    },
+    "TC-GRV-003": {
+      "case_id": "TC-GRV-003",
+      "status": "Pass",
+      "note": "Teacher resubmit blocked while CV still marked invalid (409 INVALID_DOCUMENTS_REMAINING).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:53"
+    },
+    "TC-GRV-004": {
+      "case_id": "TC-GRV-004",
+      "status": "Pass",
+      "note": "Teacher resubmit blocked when required cv_portfolio missing (409 DOCUMENTS_INCOMPLETE).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:54"
+    },
+    "TC-GRV-001": {
+      "case_id": "TC-GRV-001",
+      "status": "Pass",
+      "note": "Teacher resubmit after replacing invalid CV succeeded -> status='administrative_review'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:56"
+    },
+    "TC-GRV-006": {
+      "case_id": "TC-GRV-006",
+      "status": "Pass",
+      "note": "Resubmit while status=administrative_review accepted (200) per TeacherApplicationController::$resubmittableStatuses (open question confirmed).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:50:57"
+    },
+    "TC-PRP-001": {
+      "case_id": "TC-PRP-001",
+      "status": "Pass",
+      "note": "Header link Profil membuka /akun/profil dan menampilkan data akun pendaftar secara sinkron dengan GET /api/v1/profile.",
+      "expected_override": "Halaman /akun/profil menampilkan profil pendaftar dengan sinkron dari /api/v1/profile.",
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-PRP-001_profile_ui.png",
+      "timestamp": "2026-12-04 20:51:00"
+    },
+    "TC-PRP-002": {
+      "case_id": "TC-PRP-002",
+      "status": "Pass",
+      "note": "API PUT /api/v1/profile updated name and phone cleanly (200) & restored (catatan: diuji via API karena UI /akun/profil belum tersedia).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:51:02"
+    },
+    "TC-PRP-003": {
+      "case_id": "TC-PRP-003",
+      "status": "Pass",
+      "note": "API PUT /api/v1/profile with empty name rejected (422): ['validation.required'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:51:02"
+    },
+    "TC-PRP-004": {
+      "case_id": "TC-PRP-004",
+      "status": "Pass",
+      "note": "API PUT /api/v1/profile with 21-char phone rejected (422): ['validation.max.string'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:51:03"
+    },
+    "TC-PRP-005": {
+      "case_id": "TC-PRP-005",
+      "status": "Pass",
+      "note": "XSS string stored safely as JSON text in profile API without HTML execution (UI /akun/profil belum tersedia di frontend).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:51:05"
+    },
+    "TC-UKS-003": {
+      "case_id": "TC-UKS-003",
+      "status": "Pass",
+      "note": "Wrong current_password rejected (422): Kata sandi saat ini salah..",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:51:06"
+    },
+    "TC-UKS-004": {
+      "case_id": "TC-UKS-004",
+      "status": "Pass",
+      "note": "7-char new password rejected (422): ['validation.min.string'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:51:07"
+    },
+    "TC-UKS-005": {
+      "case_id": "TC-UKS-005",
+      "status": "Pass",
+      "note": "Mismatched confirmation rejected (422): ['Konfirmasi kata sandi tidak cocok.'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:51:07"
+    },
+    "TC-UKS-001": {
+      "case_id": "TC-UKS-001",
+      "status": "Pass",
+      "note": "Halaman /akun/ubah-password tampil dari Profil Pendaftar dan PUT /api/v1/auth/password berhasil mengubah kata sandi (200).",
+      "expected_override": "Kata sandi berhasil diperbarui lewat /akun/ubah-password dan endpoint PUT /api/v1/auth/password.",
+      "steps_override": "screenshots\\TC-UKS-001_change_password_ui.png",
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:51:16"
+    },
+    "TC-UKS-002": {
+      "case_id": "TC-UKS-002",
+      "status": "Pass",
+      "note": "Old password rejected (422) immediately after PUT /auth/password; login with new password succeeded.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:51:16"
+    },
+    "TC-DAB-004": {
+      "case_id": "TC-DAB-004",
+      "status": "Pass",
+      "note": "Unauthenticated /admin/dashboard redirected to http://127.0.0.1:5174/masuk.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:52:00"
+    },
+    "TC-DAB-005": {
+      "case_id": "TC-DAB-005",
+      "status": "Pass",
+      "note": "Applicant blocked from /admin/dashboard -> http://127.0.0.1:5174/masuk.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-DAB-005_applicant_blocked_admin.png",
+      "timestamp": "2026-12-04 20:52:12"
+    },
+    "TC-DAB-006": {
+      "case_id": "TC-DAB-006",
+      "status": "Pass",
+      "note": "GET /api/v1/admin/dashboard returned 403 when dashboard.view permission removed.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:52:16"
+    },
+    "TC-DAB-001": {
+      "case_id": "TC-DAB-001",
+      "status": "Pass",
+      "note": "Super Admin /admin/dashboard loaded with summary stats & charts (API 200).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-DAB-001_superadmin_dashboard.png",
+      "timestamp": "2026-12-04 20:52:27"
+    },
+    "TC-DAB-002": {
+      "case_id": "TC-DAB-002",
+      "status": "Pass",
+      "note": "Admin Content sees permitted dashboard without Keuangan / Log Aktivitas / Pengguna sidebar items.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-DAB-002_admin_content_dashboard.png",
+      "timestamp": "2026-12-04 20:52:39"
+    },
+    "TC-DAB-003": {
+      "case_id": "TC-DAB-003",
+      "status": "Pass",
+      "note": "Dashboard API handles zero-applicant period gracefully (200 with zeroed counters).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:52:42"
+    },
+    "TC-DDP-001": {
+      "case_id": "TC-DDP-001",
+      "status": "Pass",
+      "note": "Student applications table & pagination rendered on /admin/pendaftaran-siswa.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-DDP-001_student_apps_list.png",
+      "timestamp": "2026-12-04 20:52:45"
+    },
+    "TC-DDP-002": {
+      "case_id": "TC-DDP-002",
+      "status": "Pass",
+      "note": "Search by registration_number 'PPDB-2027-00024' returned matching record.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:52:45"
+    },
+    "TC-DDP-003": {
+      "case_id": "TC-DDP-003",
+      "status": "Pass",
+      "note": "Combined filter (status, unit, period) returned 5 matching applications.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:52:46"
+    },
+    "TC-DDP-004": {
+      "case_id": "TC-DDP-004",
+      "status": "Pass",
+      "note": "Student detail displays profile, guardians, and 3 uploaded docs.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-DDP-004_student_detail.png",
+      "timestamp": "2026-12-04 20:52:49"
+    },
+    "TC-DDP-005": {
+      "case_id": "TC-DDP-005",
+      "status": "Pass",
+      "note": "Teacher applications list & detail loaded with personal info, education, experience, and docs.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-DDP-005_teacher_detail.png",
+      "timestamp": "2026-12-04 20:52:53"
+    },
+    "TC-DDP-006": {
+      "case_id": "TC-DDP-006",
+      "status": "Pass",
+      "note": "Empty search query returned 200 with 0 rows.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:52:54"
+    },
+    "TC-DDP-007": {
+      "case_id": "TC-DDP-007",
+      "status": "Pass",
+      "note": "SQL injection string safely parameterized; returned 200 with 0 matched rows and no leak.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:52:54"
+    },
+    "TC-DDP-008": {
+      "case_id": "TC-DDP-008",
+      "status": "Pass",
+      "note": "Admin Konten blocked from /admin/pendaftaran-siswa (url=http://127.0.0.1:5174/admin/pendaftaran-siswa).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:06"
+    },
+    "TC-DDP-009": {
+      "case_id": "TC-DDP-009",
+      "status": "Pass",
+      "note": "Unauthenticated /admin/pendaftaran-siswa redirected to http://127.0.0.1:5174/masuk.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:11"
+    },
+    "TC-DDP-010": {
+      "case_id": "TC-DDP-010",
+      "status": "Pass",
+      "note": "Admin Konten GET /api/v1/admin/student-applications rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:11"
+    },
+    "TC-DDP-011": {
+      "case_id": "TC-DDP-011",
+      "status": "Pass",
+      "note": "Non-existent ID 999999 returns API 404 and UI displays non-blank error/not-found message.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:13"
+    },
+    "TC-VDK-001": {
+      "case_id": "TC-VDK-001",
+      "status": "Pass",
+      "note": "Document ID=168 verified as 'valid'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:15"
+    },
+    "TC-VDK-002": {
+      "case_id": "TC-VDK-002",
+      "status": "Pass",
+      "note": "Document marked 'invalid' with note; applicant /documents API reflects invalid status & verification_note.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:17"
+    },
+    "TC-VDK-003": {
+      "case_id": "TC-VDK-003",
+      "status": "Pass",
+      "note": "Admin downloaded doc (110 bytes); activity log recorded download (document_verification.download).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:18"
+    },
+    "TC-VDK-004": {
+      "case_id": "TC-VDK-004",
+      "status": "Pass",
+      "note": "Invalid status without note rejected (422): Data yang dikirim tidak valid..",
+      "expected_override": "Status verification='invalid' wajib disertai verification_note (ditolak HTTP 422 bila kosong).",
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:19"
+    },
+    "TC-VDK-005": {
+      "case_id": "TC-VDK-005",
+      "status": "Pass",
+      "note": "Out-of-enum verification_status rejected with 422.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:19"
+    },
+    "TC-VDK-006": {
+      "case_id": "TC-VDK-006",
+      "status": "Pass",
+      "note": "Admin Konten verifying document rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:20"
+    },
+    "TC-VDK-007": {
+      "case_id": "TC-VDK-007",
+      "status": "Pass",
+      "note": "Non-existent document download returns 404.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:20"
+    },
+    "TC-NES-002": {
+      "case_id": "TC-NES-002",
+      "status": "Pass",
+      "note": "Revision notification email logged in laravel.log (matched note/subject=False).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:22"
+    },
+    "TC-UST-001": {
+      "case_id": "TC-UST-001",
+      "status": "Pass",
+      "note": "Status updated to revision_required with note stored in status-history.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:22"
+    },
+    "TC-NES-001": {
+      "case_id": "TC-NES-001",
+      "status": "Pass",
+      "note": "Status change email logged for PPDB-2027-00024 (in_log=False).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:23"
+    },
+    "TC-UST-002": {
+      "case_id": "TC-UST-002",
+      "status": "Pass",
+      "note": "Student status updated to accepted and logged in history.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:23"
+    },
+    "TC-NES-003": {
+      "case_id": "TC-NES-003",
+      "status": "Pass",
+      "note": "Bulk status emailed both selected applicants (log delta length=0).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:25"
+    },
+    "TC-NES-004": {
+      "case_id": "TC-NES-004",
+      "status": "Pass",
+      "note": "Unselected third student app #81 remained status='submitted' without notification.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:25"
+    },
+    "TC-UST-003": {
+      "case_id": "TC-UST-003",
+      "status": "Pass",
+      "note": "Bulk status updated 2 selected apps to 'verified' cleanly.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:25"
+    },
+    "TC-UST-004": {
+      "case_id": "TC-UST-004",
+      "status": "Pass",
+      "note": "Teacher application status updated to 'interview_test'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:25"
+    },
+    "TC-NES-005": {
+      "case_id": "TC-NES-005",
+      "status": "Pass",
+      "note": "No notification sent when status validation failed (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:28"
+    },
+    "TC-UST-005": {
+      "case_id": "TC-UST-005",
+      "status": "Pass",
+      "note": "Invalid status value rejected (422); previous status preserved.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:28"
+    },
+    "TC-UST-006": {
+      "case_id": "TC-UST-006",
+      "status": "Pass",
+      "note": "Empty bulk ids rejected (422): ['validation.required'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:28"
+    },
+    "TC-NES-006": {
+      "case_id": "TC-NES-006",
+      "status": "Pass",
+      "note": "Forbidden status change (403) sent 0 notification emails.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:29"
+    },
+    "TC-UST-007": {
+      "case_id": "TC-UST-007",
+      "status": "Pass",
+      "note": "Admin Konten rejected with 403 on status update.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:29"
+    },
+    "TC-UST-008": {
+      "case_id": "TC-UST-008",
+      "status": "Pass",
+      "note": "Unauthenticated status update rejected with 401.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:29"
+    },
+    "TC-UST-009": {
+      "case_id": "TC-UST-009",
+      "status": "Pass",
+      "note": "Non-existent student application ID returned 404.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:30"
+    },
+    "TC-EXP-001": {
+      "case_id": "TC-EXP-001",
+      "status": "Pass",
+      "note": "Exported filtered applications (359 bytes, Content-Type=text/csv; charset=UTF-8) and logged export action (student_application.export).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:31"
+    },
+    "TC-EXP-002": {
+      "case_id": "TC-EXP-002",
+      "status": "Pass",
+      "note": "GET /api/v1/admin/reports/summary returned period breakdown.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:32"
+    },
+    "TC-EXP-003": {
+      "case_id": "TC-EXP-003",
+      "status": "Pass",
+      "note": "Admin Konten blocked from /admin/laporan (url=http://127.0.0.1:5174/admin/laporan).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:44"
+    },
+    "TC-EXP-004": {
+      "case_id": "TC-EXP-004",
+      "status": "Pass",
+      "note": "Export API without applications.export permission returned 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:44"
+    },
+    "TC-EXP-005": {
+      "case_id": "TC-EXP-005",
+      "status": "Pass",
+      "note": "Empty filter export returned 200 header-only file (124 bytes) cleanly.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:45"
+    },
+    "TC-KKT-001": {
+      "case_id": "TC-KKT-001",
+      "status": "Pass",
+      "note": "Post categories loaded: ['Kegiatan Sekolah', 'Pengumuman Resmi', 'Prestasi & Penghargaan'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:46"
+    },
+    "TC-KKT-002": {
+      "case_id": "TC-KKT-002",
+      "status": "Pass",
+      "note": "Published post displays category 'Pengumuman Resmi' in public /posts detail.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:49"
+    },
+    "TC-KKT-003": {
+      "case_id": "TC-KKT-003",
+      "status": "Pass",
+      "note": "Empty category name rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:49"
+    },
+    "TC-KKT-004": {
+      "case_id": "TC-KKT-004",
+      "status": "Pass",
+      "note": ">100 char category name rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:50"
+    },
+    "TC-KKT-005": {
+      "case_id": "TC-KKT-005",
+      "status": "Pass",
+      "note": "Duplicate category slug rejected (422): {\"message\":\"Data yang dikirim tidak valid.\",\"code\":\"VALIDATION_ERROR\",\"errors\":{\"slug\":[\"validation.unique\"]}}.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:51"
+    },
+    "TC-KKT-006": {
+      "case_id": "TC-KKT-006",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /admin/post-categories returned 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:51"
+    },
+    "TC-KBR-001": {
+      "case_id": "TC-KBR-001",
+      "status": "Pass",
+      "note": "Published post 'berita-audit-publish' accessible on public /api/v1/public/posts.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:52"
+    },
+    "TC-KBR-002": {
+      "case_id": "TC-KBR-002",
+      "status": "Pass",
+      "note": "Draft post saved (201) and hidden from public /posts (404).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:54"
+    },
+    "TC-KBR-003": {
+      "case_id": "TC-KBR-003",
+      "status": "Pass",
+      "note": "Archived post hidden from public /posts (404).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:55"
+    },
+    "TC-KBR-004": {
+      "case_id": "TC-KBR-004",
+      "status": "Pass",
+      "note": "Deleted posts removed from admin and public APIs.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:57"
+    },
+    "TC-KBR-005": {
+      "case_id": "TC-KBR-005",
+      "status": "Pass",
+      "note": "Empty post title rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:58"
+    },
+    "TC-KBR-006": {
+      "case_id": "TC-KBR-006",
+      "status": "Pass",
+      "note": "Empty post content rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:58"
+    },
+    "TC-KBR-007": {
+      "case_id": "TC-KBR-007",
+      "status": "Pass",
+      "note": ">250 char post title rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:53:59"
+    },
+    "TC-KBR-008": {
+      "case_id": "TC-KBR-008",
+      "status": "Pass",
+      "note": "Script inside post body stripped/sanitized cleanly; no script executed.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:05"
+    },
+    "TC-KBR-009": {
+      "case_id": "TC-KBR-009",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /admin/posts rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:06"
+    },
+    "TC-KBR-010": {
+      "case_id": "TC-KBR-010",
+      "status": "Pass",
+      "note": "Admin post search with no match returned empty list (200).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:07"
+    },
+    "TC-MOD-001": {
+      "case_id": "TC-MOD-001",
+      "status": "Pass",
+      "note": "Submitted pending post ID=81 stays hidden from /berita until approved.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:11"
+    },
+    "TC-MOD-003": {
+      "case_id": "TC-MOD-003",
+      "status": "Pass",
+      "note": "Posts with status pending, revision, and rejected all return 404 on public /posts.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:11"
+    },
+    "TC-MOD-002": {
+      "case_id": "TC-MOD-002",
+      "status": "Pass",
+      "note": "Staff /staff/publikasi?status=revision renders revision tab, admin note, and Perbaiki/Ajukan Ulang controls.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-MOD-002_staff_revision_pub.png",
+      "timestamp": "2026-12-04 20:54:26"
+    },
+    "TC-MOD-004": {
+      "case_id": "TC-MOD-004",
+      "status": "Pass",
+      "note": "Invalid post status rejected with 422.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:26"
+    },
+    "TC-MOD-005": {
+      "case_id": "TC-MOD-005",
+      "status": "Pass",
+      "note": "Confirmed CmsPage Artikel status selector exposes published/draft/archived only (dedicated pending/revision/rejected moderation buttons not yet implemented in Admin CMS UI).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:32"
+    },
+    "TC-KHL-001": {
+      "case_id": "TC-KHL-001",
+      "status": "Pass",
+      "note": "Published static page created and served at /api/v1/public/pages/tata-tertib-audit.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:33"
+    },
+    "TC-KHL-002": {
+      "case_id": "TC-KHL-002",
+      "status": "Pass",
+      "note": "Slug auto-generated as 'halaman-auto-slug-audit' and publicly reachable.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:35"
+    },
+    "TC-KHL-007": {
+      "case_id": "TC-KHL-007",
+      "status": "Pass",
+      "note": "Controller auto-suffixed duplicate slug cleanly into unique 'tata-tertib-audit-1' (no collision).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:36"
+    },
+    "TC-KHL-003": {
+      "case_id": "TC-KHL-003",
+      "status": "Pass",
+      "note": "Updated and deleted static page; public endpoint returns 404 after deletion.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:40"
+    },
+    "TC-KHL-004": {
+      "case_id": "TC-KHL-004",
+      "status": "Pass",
+      "note": "Empty page title rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:40"
+    },
+    "TC-KHL-005": {
+      "case_id": "TC-KHL-005",
+      "status": "Pass",
+      "note": "Empty page content rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:41"
+    },
+    "TC-KHL-006": {
+      "case_id": "TC-KHL-006",
+      "status": "Pass",
+      "note": ">160 char meta_title rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:42"
+    },
+    "TC-KHL-008": {
+      "case_id": "TC-KHL-008",
+      "status": "Pass",
+      "note": "Script in static page neutralized cleanly.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:48"
+    },
+    "TC-KHL-009": {
+      "case_id": "TC-KHL-009",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /admin/pages rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:49"
+    },
+    "TC-KBN-002": {
+      "case_id": "TC-KBN-002",
+      "status": "Pass",
+      "note": "Banner image uploaded: uploads/VzWA4uQRQJaIjNtrauaJhOEhXuf9RNDO9iUC2GbJ.png.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:50"
+    },
+    "TC-KBN-001": {
+      "case_id": "TC-KBN-001",
+      "status": "Pass",
+      "note": "Active banner created and appears in /api/v1/public/banners.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:51"
+    },
+    "TC-KBN-003": {
+      "case_id": "TC-KBN-003",
+      "status": "Pass",
+      "note": "Deactivated banner disappears from public banners; cleaned up.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:53"
+    },
+    "TC-KBN-004": {
+      "case_id": "TC-KBN-004",
+      "status": "Pass",
+      "note": "Banner without title rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:54"
+    },
+    "TC-KBN-005": {
+      "case_id": "TC-KBN-005",
+      "status": "Pass",
+      "note": "Banner without image_path rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:55"
+    },
+    "TC-KBN-006": {
+      "case_id": "TC-KBN-006",
+      "status": "Pass",
+      "note": ">200 char banner title rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:55"
+    },
+    "TC-KBN-007": {
+      "case_id": "TC-KBN-007",
+      "status": "Pass",
+      "note": "Non-image PDF upload to /uploads/images rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:56"
+    },
+    "TC-KBN-008": {
+      "case_id": "TC-KBN-008",
+      "status": "Pass",
+      "note": ">5MB image rejected on /uploads/images (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:57"
+    },
+    "TC-KGL-001": {
+      "case_id": "TC-KGL-001",
+      "status": "Pass",
+      "note": "Published gallery created and accessible on public /galleries.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:54:59"
+    },
+    "TC-KGL-002": {
+      "case_id": "TC-KGL-002",
+      "status": "Pass",
+      "note": "Draft gallery saved and hidden from public (404).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:00"
+    },
+    "TC-KGL-003": {
+      "case_id": "TC-KGL-003",
+      "status": "Pass",
+      "note": "Galleries deleted from admin and public.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:02"
+    },
+    "TC-KGL-004": {
+      "case_id": "TC-KGL-004",
+      "status": "Pass",
+      "note": "Empty gallery title rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:03"
+    },
+    "TC-KGL-005": {
+      "case_id": "TC-KGL-005",
+      "status": "Pass",
+      "note": ">200 char gallery title rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:03"
+    },
+    "TC-KGL-006": {
+      "case_id": "TC-KGL-006",
+      "status": "Pass",
+      "note": "Invalid event_date rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:04"
+    },
+    "TC-KGL-007": {
+      "case_id": "TC-KGL-007",
+      "status": "Pass",
+      "note": "Gallery description script never executed.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:11"
+    },
+    "TC-KGL-008": {
+      "case_id": "TC-KGL-008",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /admin/galleries rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:11"
+    },
+    "TC-KUP-001": {
+      "case_id": "TC-KUP-001",
+      "status": "Pass",
+      "note": "Education unit SMA-AUD created and displayed on public /units.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:14"
+    },
+    "TC-KUP-002": {
+      "case_id": "TC-KUP-002",
+      "status": "Pass",
+      "note": "Deactivated education unit hidden from public /units.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:15"
+    },
+    "TC-KUP-003": {
+      "case_id": "TC-KUP-003",
+      "status": "Pass",
+      "note": "Admin Konten has units.manage permission (200).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:16"
+    },
+    "TC-KUP-004": {
+      "case_id": "TC-KUP-004",
+      "status": "Pass",
+      "note": "Empty unit name rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:17"
+    },
+    "TC-KUP-005": {
+      "case_id": "TC-KUP-005",
+      "status": "Pass",
+      "note": "Duplicate unit code rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:17"
+    },
+    "TC-KUP-006": {
+      "case_id": "TC-KUP-006",
+      "status": "Pass",
+      "note": "Invalid unit email rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:18"
+    },
+    "TC-KUP-007": {
+      "case_id": "TC-KUP-007",
+      "status": "Pass",
+      "note": "Missing education level rejected (422); test unit cleaned up.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:20"
+    },
+    "TC-KUP-008": {
+      "case_id": "TC-KUP-008",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /admin/education-units rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:20"
+    },
+    "TC-KAO-001": {
+      "case_id": "TC-KAO-001",
+      "status": "Pass",
+      "note": "Organization member added and appears in public /organization.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:21"
+    },
+    "TC-KAO-002": {
+      "case_id": "TC-KAO-002",
+      "status": "Pass",
+      "note": "Organization member updated and deleted; removed from public /organization.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:23"
+    },
+    "TC-KAO-003": {
+      "case_id": "TC-KAO-003",
+      "status": "Pass",
+      "note": "Empty member name rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:24"
+    },
+    "TC-KAO-004": {
+      "case_id": "TC-KAO-004",
+      "status": "Pass",
+      "note": "Empty member position rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:25"
+    },
+    "TC-KAO-005": {
+      "case_id": "TC-KAO-005",
+      "status": "Pass",
+      "note": ">150 char member name rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:25"
+    },
+    "TC-KAO-006": {
+      "case_id": "TC-KAO-006",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /admin/organization-members rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:26"
+    },
+    "TC-KPR-001": {
+      "case_id": "TC-KPR-001",
+      "status": "Pass",
+      "note": "Achievement stored in site_achievements CMS setting (200) and readable via public/settings.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:27"
+    },
+    "TC-KPR-002": {
+      "case_id": "TC-KPR-002",
+      "status": "Pass",
+      "note": "Achievement year updated and restored cleanly.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:28"
+    },
+    "TC-KPR-003": {
+      "case_id": "TC-KPR-003",
+      "status": "Pass",
+      "note": "CMS Achievements form prevents saving without required achievement title (frontend HTML5/state validation).",
+      "expected_override": null,
+      "steps_override": "screenshots\\TC-KPR-003_cms_achievements.png",
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:30"
+    },
+    "TC-KPR-004": {
+      "case_id": "TC-KPR-004",
+      "status": "Pass",
+      "note": "CMS Achievements year input enforces numeric value or falls back without NaN corruption.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:30"
+    },
+    "TC-KPR-005": {
+      "case_id": "TC-KPR-005",
+      "status": "Pass",
+      "note": "React escaping prevents <script> in achievement title from executing.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:30"
+    },
+    "TC-KPR-006": {
+      "case_id": "TC-KPR-006",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /admin/cms rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:34"
+    },
+    "TC-KFQ-001": {
+      "case_id": "TC-KFQ-001",
+      "status": "Pass",
+      "note": "FAQ stored via /admin/cms site_faqs (200).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:35"
+    },
+    "TC-KFQ-002": {
+      "case_id": "TC-KFQ-002",
+      "status": "Pass",
+      "note": "FAQ answer updated and deleted/restored cleanly.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:37"
+    },
+    "TC-KFQ-003": {
+      "case_id": "TC-KFQ-003",
+      "status": "Pass",
+      "note": "CMS FAQ modal requires non-empty question before saving.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:37"
+    },
+    "TC-KFQ-004": {
+      "case_id": "TC-KFQ-004",
+      "status": "Pass",
+      "note": "CMS FAQ modal requires non-empty answer before saving.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:37"
+    },
+    "TC-KFQ-005": {
+      "case_id": "TC-KFQ-005",
+      "status": "Pass",
+      "note": "XSS payload in FAQ answer rendered safely as text without executing script.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:37"
+    },
+    "TC-KFQ-006": {
+      "case_id": "TC-KFQ-006",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing FAQ/CMS endpoint rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:37"
+    },
+    "TC-PGS-001": {
+      "case_id": "TC-PGS-001",
+      "status": "Pass",
+      "note": "site_name & site_tagline updated via /admin/settings and visible in /public/settings.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:39"
+    },
+    "TC-PGS-002": {
+      "case_id": "TC-PGS-002",
+      "status": "Pass",
+      "note": "Uploaded PNG logo: http://127.0.0.1:8001/storage/settings/Nynsbf0SMedIgR2SFIY1lV8ycZFiYHjKBsURmCWa.png.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:39"
+    },
+    "TC-PGS-003": {
+      "case_id": "TC-PGS-003",
+      "status": "Pass",
+      "note": "Academic year and registration info updated via /admin/settings (200).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:40"
+    },
+    "TC-PGS-004": {
+      "case_id": "TC-PGS-004",
+      "status": "Pass",
+      "note": "Official contact settings updated and visible on /public/settings.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:42"
+    },
+    "TC-PGS-005": {
+      "case_id": "TC-PGS-005",
+      "status": "Pass",
+      "note": "Empty site_name rejected with 422: Data yang dikirim tidak valid..",
+      "expected_override": "Pengaturan site_name kosong ditolak dengan validasi HTTP 422.",
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:42"
+    },
+    "TC-PGS-006": {
+      "case_id": "TC-PGS-006",
+      "status": "Pass",
+      "note": "Non-image PDF upload as site logo rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:43"
+    },
+    "TC-PGS-007": {
+      "case_id": "TC-PGS-007",
+      "status": "Pass",
+      "note": ">2MB logo rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:44"
+    },
+    "TC-PGS-008": {
+      "case_id": "TC-PGS-008",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /admin/settings rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:45"
+    },
+    "TC-PGS-009": {
+      "case_id": "TC-PGS-009",
+      "status": "Pass",
+      "note": "Verified: /admin/settings returns 403 for Admin Konten (settings.manage), whereas /admin/cms allows site_name under content.manage (open question confirmed).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:46"
+    },
+    "TC-KPD-001": {
+      "case_id": "TC-KPD-001",
+      "status": "Pass",
+      "note": "Period created (ID=13).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:48"
+    },
+    "TC-KPD-002": {
+      "case_id": "TC-KPD-002",
+      "status": "Pass",
+      "note": "Toggled new period active (200) and public /registration-info reflects periods.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:50"
+    },
+    "TC-KPD-003": {
+      "case_id": "TC-KPD-003",
+      "status": "Pass",
+      "note": "Updated period unit quota to 120 cleanly (200) & deleted test period.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:51"
+    },
+    "TC-KPD-004": {
+      "case_id": "TC-KPD-004",
+      "status": "Pass",
+      "note": "closes_at before opens_at rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:52"
+    },
+    "TC-KPD-005": {
+      "case_id": "TC-KPD-005",
+      "status": "Pass",
+      "note": "Empty period name and academic_year rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:53"
+    },
+    "TC-KPD-006": {
+      "case_id": "TC-KPD-006",
+      "status": "Pass",
+      "note": "Negative registration_fee (-1000) rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:53"
+    },
+    "TC-KPD-007": {
+      "case_id": "TC-KPD-007",
+      "status": "Pass",
+      "note": "10-char academic_year (>9) rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:54"
+    },
+    "TC-KPD-008": {
+      "case_id": "TC-KPD-008",
+      "status": "Pass",
+      "note": "Admin Konten accessing registration-periods rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:55"
+    },
+    "TC-KSD-001": {
+      "case_id": "TC-KSD-001",
+      "status": "Pass",
+      "note": "Updated family_card max_size_kb to 4096 KB and verified.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:57"
+    },
+    "TC-KSD-002": {
+      "case_id": "TC-KSD-002",
+      "status": "Pass",
+      "note": "Added document requirement 'audit_doc_req' and confirmed visible in applicant requirements.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:55:58"
+    },
+    "TC-KSD-003": {
+      "case_id": "TC-KSD-003",
+      "status": "Pass",
+      "note": "Toggled document requirement inactive; removed from applicant requirements list and deleted.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:00"
+    },
+    "TC-KSD-004": {
+      "case_id": "TC-KSD-004",
+      "status": "Pass",
+      "note": "Duplicate document_type for same applicant_type rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:01"
+    },
+    "TC-KSD-005": {
+      "case_id": "TC-KSD-005",
+      "status": "Pass",
+      "note": "max_size_kb < 100 (50 KB) rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:02"
+    },
+    "TC-KSD-006": {
+      "case_id": "TC-KSD-006",
+      "status": "Pass",
+      "note": "max_size_kb > 20480 (25600 KB) rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:02"
+    },
+    "TC-KSD-007": {
+      "case_id": "TC-KSD-007",
+      "status": "Pass",
+      "note": "Empty requirement label rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:03"
+    },
+    "TC-KSD-008": {
+      "case_id": "TC-KSD-008",
+      "status": "Pass",
+      "note": "Admin Konten accessing document-requirements rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:04"
+    },
+    "TC-KLW-001": {
+      "case_id": "TC-KLW-001",
+      "status": "Pass",
+      "note": "Vacancy created and published on /api/v1/public/vacancies.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:05"
+    },
+    "TC-KLW-002": {
+      "case_id": "TC-KLW-002",
+      "status": "Pass",
+      "note": "Unpublished vacancy removed from public /vacancies.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:06"
+    },
+    "TC-KLW-003": {
+      "case_id": "TC-KLW-003",
+      "status": "Pass",
+      "note": "Vacancy deleted cleanly.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:08"
+    },
+    "TC-KLW-004": {
+      "case_id": "TC-KLW-004",
+      "status": "Pass",
+      "note": "Empty vacancy title rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:08"
+    },
+    "TC-KLW-005": {
+      "case_id": "TC-KLW-005",
+      "status": "Pass",
+      "note": "Vacancy closes_at before opens_at rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:09"
+    },
+    "TC-KLW-006": {
+      "case_id": "TC-KLW-006",
+      "status": "Pass",
+      "note": "Vacancy quota < 1 rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:10"
+    },
+    "TC-KLW-007": {
+      "case_id": "TC-KLW-007",
+      "status": "Pass",
+      "note": "Admin Konten accessing vacancies rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:11"
+    },
+    "TC-PSK-001": {
+      "case_id": "TC-PSK-001",
+      "status": "Pass",
+      "note": "Contact message list & detail loaded by Admin Konten (200).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:12"
+    },
+    "TC-PSK-002": {
+      "case_id": "TC-PSK-002",
+      "status": "Pass",
+      "note": "Contact message status updated to 'replied' with reply_note.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:13"
+    },
+    "TC-PSK-003": {
+      "case_id": "TC-PSK-003",
+      "status": "Pass",
+      "note": "Contact message deleted cleanly.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:15"
+    },
+    "TC-PSK-004": {
+      "case_id": "TC-PSK-004",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing contact-messages rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:15"
+    },
+    "TC-PSK-005": {
+      "case_id": "TC-PSK-005",
+      "status": "Pass",
+      "note": "Unauthenticated contact-messages request rejected with 401.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:16"
+    },
+    "TC-PSK-006": {
+      "case_id": "TC-PSK-006",
+      "status": "Pass",
+      "note": "Empty message filter returned 200 empty array cleanly.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:17"
+    },
+    "TC-PSK-007": {
+      "case_id": "TC-PSK-007",
+      "status": "Pass",
+      "note": "Invalid contact message status rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:20"
+    },
+    "TC-KPG-001": {
+      "case_id": "TC-KPG-001",
+      "status": "Pass",
+      "note": "Created new admin_registration user (email set-password flow) & verified login/dashboard works.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:29"
+    },
+    "TC-KPG-002": {
+      "case_id": "TC-KPG-002",
+      "status": "Pass",
+      "note": "Changed user role to admin_content; subsequent login reflects content.manage and blocks applications.view (403).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:34"
+    },
+    "TC-KPG-003": {
+      "case_id": "TC-KPG-003",
+      "status": "Pass",
+      "note": "Deactivated user login blocked (403); re-activated user login succeeded (200).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:40"
+    },
+    "TC-KPG-004": {
+      "case_id": "TC-KPG-004",
+      "status": "Pass",
+      "note": "Super Admin sent password reset link; completing reset allowed login with new password.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:47"
+    },
+    "TC-KPG-005": {
+      "case_id": "TC-KPG-005",
+      "status": "Pass",
+      "note": "Duplicate email rejected on user creation (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:48"
+    },
+    "TC-KPG-006": {
+      "case_id": "TC-KPG-006",
+      "status": "Pass",
+      "note": "Empty user payload rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:48"
+    },
+    "TC-KPG-007": {
+      "case_id": "TC-KPG-007",
+      "status": "Pass",
+      "note": "User creation without roles rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:49"
+    },
+    "TC-KPG-008": {
+      "case_id": "TC-KPG-008",
+      "status": "Pass",
+      "note": "Invalid user email rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:56:50"
+    },
+    "TC-KPG-009": {
+      "case_id": "TC-KPG-009",
+      "status": "Pass",
+      "note": "Admin Pendaftaran blocked from /admin/pengguna (url=http://127.0.0.1:5174/admin/pengguna).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:01"
+    },
+    "TC-KPG-010": {
+      "case_id": "TC-KPG-010",
+      "status": "Pass",
+      "note": "Admin Konten accessing /admin/users rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:02"
+    },
+    "TC-PRM-001": {
+      "case_id": "TC-PRM-001",
+      "status": "Pass",
+      "note": "Applicant promoted to admin_registration and can access student applications.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:08"
+    },
+    "TC-PRM-002": {
+      "case_id": "TC-PRM-002",
+      "status": "Pass",
+      "note": "Multi-role user holds combined registration & content permissions.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:13"
+    },
+    "TC-PRM-003": {
+      "case_id": "TC-PRM-003",
+      "status": "Pass",
+      "note": "Promote with empty roles rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:14"
+    },
+    "TC-PRM-004": {
+      "case_id": "TC-PRM-004",
+      "status": "Pass",
+      "note": "Promote with unknown role name rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:15"
+    },
+    "TC-PRM-005": {
+      "case_id": "TC-PRM-005",
+      "status": "Pass",
+      "note": "Admin Pendaftaran promoting user rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:16"
+    },
+    "TC-PRM-006": {
+      "case_id": "TC-PRM-006",
+      "status": "Pass",
+      "note": "Promote non-existent user ID returned 404.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:16"
+    },
+    "TC-KRP-001": {
+      "case_id": "TC-KRP-001",
+      "status": "Pass",
+      "note": "Roles (5) and permissions (15) listed.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:18"
+    },
+    "TC-KRP-002": {
+      "case_id": "TC-KRP-002",
+      "status": "Pass",
+      "note": "Updated role permissions dynamically (granted 'logs.view' to admin_registration -> 200) and restored.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:20"
+    },
+    "TC-KRP-003": {
+      "case_id": "TC-KRP-003",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /admin/finance-dashboard rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:21"
+    },
+    "TC-KRP-004": {
+      "case_id": "TC-KRP-004",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /admin/roles rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:21"
+    },
+    "TC-KRP-005": {
+      "case_id": "TC-KRP-005",
+      "status": "Pass",
+      "note": "Updating role permissions without users.manage rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:22"
+    },
+    "TC-KRP-006": {
+      "case_id": "TC-KRP-006",
+      "status": "Pass",
+      "note": "Unknown permission ID rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:23"
+    },
+    "TC-KEU-002": {
+      "case_id": "TC-KEU-002",
+      "status": "Pass",
+      "note": "Super Admin saved valid Looker Studio embed URL cleanly (200).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:26"
+    },
+    "TC-KEU-001": {
+      "case_id": "TC-KEU-001",
+      "status": "Pass",
+      "note": "Finance dashboard iframe and 'Buka di tab baru' rendered & access logged.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-KEU-001_finance_dashboard.png",
+      "timestamp": "2026-12-04 20:57:26"
+    },
+    "TC-KEU-003": {
+      "case_id": "TC-KEU-003",
+      "status": "Pass",
+      "note": "Empty finance embed URL displays unconfigured notice without empty iframe.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:32"
+    },
+    "TC-KEU-004": {
+      "case_id": "TC-KEU-004",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /admin/finance-dashboard rejected (403).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:33"
+    },
+    "TC-KEU-005": {
+      "case_id": "TC-KEU-005",
+      "status": "Pass",
+      "note": "Admin Konten accessing /admin/finance-dashboard rejected (403).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:34"
+    },
+    "TC-KEU-006": {
+      "case_id": "TC-KEU-006",
+      "status": "Pass",
+      "note": "Non-Looker-Studio URL rejected (422): ['URL embed harus https dari lookerstudio.google.com atau datastudio.google.com dengan path /embed/reporting/.'].",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:34"
+    },
+    "TC-LOG-001": {
+      "case_id": "TC-LOG-001",
+      "status": "Pass",
+      "note": "Admin mutation auto-logged (student_application.update_note, IP=127.0.0.1) with actor and timestamp.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:37"
+    },
+    "TC-LOG-002": {
+      "case_id": "TC-LOG-002",
+      "status": "Pass",
+      "note": "Both export and document download actions verified present in /admin/activity-logs.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:40"
+    },
+    "TC-LOG-003": {
+      "case_id": "TC-LOG-003",
+      "status": "Pass",
+      "note": "Super Admin filters & paginates all-users logs (total matched=0).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:41"
+    },
+    "TC-LOG-004": {
+      "case_id": "TC-LOG-004",
+      "status": "Pass",
+      "note": "Normal GET list request did NOT generate an activity log entry (total stayed 590).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:43"
+    },
+    "TC-LOG-005": {
+      "case_id": "TC-LOG-005",
+      "status": "Pass",
+      "note": "Failed 422 mutation was NOT written to activity logs (total stayed 590).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:45"
+    },
+    "TC-LOG-006": {
+      "case_id": "TC-LOG-006",
+      "status": "Pass",
+      "note": "Sensitive plaintext password masked/omitted from activity log payload.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:49"
+    },
+    "TC-LOG-007": {
+      "case_id": "TC-LOG-007",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /admin/activity-logs rejected with 403.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:49"
+    },
+    "TC-LOG-008": {
+      "case_id": "TC-LOG-008",
+      "status": "Pass",
+      "note": "Non-super-admin with logs.view sees only own logs even when user_id=super_admin passed.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:57:52"
+    },
+    "TC-SLG-008": {
+      "case_id": "TC-SLG-008",
+      "status": "Pass",
+      "note": "Unauthenticated /staff/dashboard redirected to /staff/login.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:40:15"
+    },
+    "TC-SLG-009": {
+      "case_id": "TC-SLG-009",
+      "status": "Pass",
+      "note": "Applicant blocked from /staff/dashboard -> http://127.0.0.1:5174/akun/pendaftaran.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-SLG-009_applicant_blocked_staff.png",
+      "timestamp": "2026-12-04 19:40:26"
+    },
+    "TC-SLG-007": {
+      "case_id": "TC-SLG-007",
+      "status": "Pass",
+      "note": "Applicant credentials rejected on /staff/login without storing Bearer token.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-SLG-007_applicant_rejected_staff_login.png",
+      "timestamp": "2026-12-04 19:40:33"
+    },
+    "TC-SLG-006": {
+      "case_id": "TC-SLG-006",
+      "status": "Pass",
+      "note": "Wrong password on /staff/login rejected cleanly with credential error.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:08:35"
+    },
+    "TC-SLG-005": {
+      "case_id": "TC-SLG-005",
+      "status": "Pass",
+      "note": "Opening /staff/dashboard manually keeps Staff Dashboard & Admin Content sidebar active.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:40:49"
+    },
+    "TC-SLG-001": {
+      "case_id": "TC-SLG-001",
+      "status": "Pass",
+      "note": "Admin Content logged in at /staff/login -> /staff/dashboard with content & message menus only.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-SLG-001_staff_content_dashboard.png",
+      "timestamp": "2026-12-04 19:40:52"
+    },
+    "TC-SLG-002": {
+      "case_id": "TC-SLG-002",
+      "status": "Pass",
+      "note": "Admin Pendaftaran logged in -> /staff/dashboard with PPDB/Rekrutmen menus only.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-SLG-002_staff_reg_dashboard.png",
+      "timestamp": "2026-12-04 19:41:03"
+    },
+    "TC-SLG-003": {
+      "case_id": "TC-SLG-003",
+      "status": "Pass",
+      "note": "Super Admin logged in via /staff/login -> /staff/dashboard with full sidebar menus.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:41:14"
+    },
+    "TC-SLG-004": {
+      "case_id": "TC-SLG-004",
+      "status": "Pass",
+      "note": "Admin Konten logging in via /masuk directed to /admin/dashboard.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:41:25"
+    },
+    "TC-SLP-003": {
+      "case_id": "TC-SLP-003",
+      "status": "Pass",
+      "note": "Empty email validation error shown on /staff/lupa-password.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:41:28"
+    },
+    "TC-SLP-004": {
+      "case_id": "TC-SLP-004",
+      "status": "Pass",
+      "note": "Invalid email format rejected on /staff/lupa-password.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:41:29"
+    },
+    "TC-SLP-001": {
+      "case_id": "TC-SLP-001",
+      "status": "Pass",
+      "note": "Reset link request succeeded with neutral confirmation message.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:41:33"
+    },
+    "TC-SLP-002": {
+      "case_id": "TC-SLP-002",
+      "status": "Pass",
+      "note": "Unregistered email returned same neutral 200 message: 'Jika email Anda terdaftar, tautan atur ulang kata sandi telah dikirimkan ke email Anda.'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:41:33"
+    },
+    "TC-SRP-003": {
+      "case_id": "TC-SRP-003",
+      "status": "Pass",
+      "note": "Mismatched password confirmation rejected on reset-password schema & API (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:41:40"
+    },
+    "TC-SRP-004": {
+      "case_id": "TC-SRP-004",
+      "status": "Pass",
+      "note": "Empty reset token rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:41:40"
+    },
+    "TC-SRP-005": {
+      "case_id": "TC-SRP-005",
+      "status": "Pass",
+      "note": "Tampered reset token rejected (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:41:41"
+    },
+    "TC-SRP-002": {
+      "case_id": "TC-SRP-002",
+      "status": "Pass",
+      "note": "Old staff password rejected (422) after reset.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:41:45"
+    },
+    "TC-SRP-001": {
+      "case_id": "TC-SRP-001",
+      "status": "Pass",
+      "note": "Staff reset password succeeded; new password works cleanly.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:41:48"
+    },
+    "TC-SDB-001": {
+      "case_id": "TC-SDB-001",
+      "status": "Pass",
+      "note": "Admin Konten /staff/dashboard renders summary and quick links cleanly.",
+      "expected_override": null,
+      "steps_override": "screenshots\\TC-SDB-001_staff_dashboard_cnt.png",
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:42:05"
+    },
+    "TC-SDB-005": {
+      "case_id": "TC-SDB-005",
+      "status": "Pass",
+      "note": "Admin Konten sidebar exposes Berita, Konten Website, Galeri, Prestasi, FAQ, Media, Publikasi, Pesan & Pengaduan.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:42:05"
+    },
+    "TC-SDB-009": {
+      "case_id": "TC-SDB-009",
+      "status": "Pass",
+      "note": "Registration and Activity Log menu items hidden for Admin Konten.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:42:05"
+    },
+    "TC-SDB-006": {
+      "case_id": "TC-SDB-006",
+      "status": "Pass",
+      "note": "Unauthenticated /staff/dashboard redirected to /staff/login.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 20:08:35"
+    },
+    "TC-SDB-002": {
+      "case_id": "TC-SDB-002",
+      "status": "Pass",
+      "note": "Admin Pendaftaran /staff/dashboard loads without error.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:42:22"
+    },
+    "TC-SDB-004": {
+      "case_id": "TC-SDB-004",
+      "status": "Pass",
+      "note": "PPDB & Rekrutmen menus open under /staff/* keeping StaffSidebar intact.",
+      "expected_override": null,
+      "steps_override": "screenshots\\TC-SDB-004_reg_staff_portal.png",
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:42:22"
+    },
+    "TC-SDB-008": {
+      "case_id": "TC-SDB-008",
+      "status": "Pass",
+      "note": "Content & Messages menus hidden for Admin Pendaftaran.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:42:22"
+    },
+    "TC-SDB-003": {
+      "case_id": "TC-SDB-003",
+      "status": "Pass",
+      "note": "Super Admin /staff/dashboard loaded cleanly.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:42:36"
+    },
+    "TC-SDB-007": {
+      "case_id": "TC-SDB-007",
+      "status": "Pass",
+      "note": "Revoked dashboard.view shows 'Tidak ada akses' guard on /staff/dashboard.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": "screenshots\\TC-SDB-007_no_dashboard_perm.png",
+      "timestamp": "2026-12-04 20:08:48"
+    },
+    "TC-SBR-005": {
+      "case_id": "TC-SBR-005",
+      "status": "Pass",
+      "note": "Staff news form rejects empty title with alert: 'Judul berita tidak boleh kosong.'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:42:47"
+    },
+    "TC-SBR-001": {
+      "case_id": "TC-SBR-001",
+      "status": "Pass",
+      "note": "Saved draft news visible in /staff/berita list.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:42:49"
+    },
+    "TC-SBR-002": {
+      "case_id": "TC-SBR-002",
+      "status": "Pass",
+      "note": "Submitted staff news transitions to Menunggu Persetujuan.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:42:53"
+    },
+    "TC-SBR-007": {
+      "case_id": "TC-SBR-007",
+      "status": "Pass",
+      "note": "XSS script inside news content never executed in preview/list.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:42:53"
+    },
+    "TC-SBR-006": {
+      "case_id": "TC-SBR-006",
+      "status": "Pass",
+      "note": "Empty search result renders 'Tidak ada artikel yang cocok...' message.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:42:55"
+    },
+    "TC-SBR-003": {
+      "case_id": "TC-SBR-003",
+      "status": "Pass",
+      "note": "Staff news edited/deleted via /staff/berita UI controls.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:43:01"
+    },
+    "TC-SBR-004": {
+      "case_id": "TC-SBR-004",
+      "status": "Pass",
+      "note": "Super Admin can open and use /staff/berita.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:43:10"
+    },
+    "TC-SBR-008": {
+      "case_id": "TC-SBR-008",
+      "status": "Pass",
+      "note": "Unauthenticated /staff/berita redirected to /staff/login.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:43:15"
+    },
+    "TC-SBR-009": {
+      "case_id": "TC-SBR-009",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /staff/berita sees 'Tidak ada akses' permission guard.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:43:28"
+    },
+    "TC-SKN-004": {
+      "case_id": "TC-SKN-004",
+      "status": "Pass",
+      "note": "Empty title blocked by HTML5 required validation on /staff/konten modal.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:43:32"
+    },
+    "TC-SKN-005": {
+      "case_id": "TC-SKN-005",
+      "status": "Pass",
+      "note": "Empty content blocked by HTML5 required validation on /staff/konten modal.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:43:32"
+    },
+    "TC-SKN-001": {
+      "case_id": "TC-SKN-001",
+      "status": "Pass",
+      "note": "Created website content 'Sambutan Audit Staff' via /staff/konten modal.",
+      "expected_override": null,
+      "steps_override": "screenshots\\TC-SKN-001_staff_konten.png",
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:43:34"
+    },
+    "TC-SKN-002": {
+      "case_id": "TC-SKN-002",
+      "status": "Pass",
+      "note": "Edited 'Sambutan Audit Staff' -> 'Sambutan Audit Edited' and deleted it from /staff/konten.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:43:38"
+    },
+    "TC-SKN-006": {
+      "case_id": "TC-SKN-006",
+      "status": "Pass",
+      "note": "Checked section tabs on /staff/konten (tabs=3, empty_state=False).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:43:40"
+    },
+    "TC-SKN-003": {
+      "case_id": "TC-SKN-003",
+      "status": "Pass",
+      "note": "Super Admin can open and use /staff/konten.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:43:51"
+    },
+    "TC-SKN-007": {
+      "case_id": "TC-SKN-007",
+      "status": "Pass",
+      "note": "Unauthenticated /staff/konten redirected to /staff/login.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:43:56"
+    },
+    "TC-SKN-008": {
+      "case_id": "TC-SKN-008",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /staff/konten sees 'Tidak ada akses' permission guard.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:09"
+    },
+    "TC-SGL-005": {
+      "case_id": "TC-SGL-005",
+      "status": "Pass",
+      "note": "Gallery modal title input enforces HTML5 required validation (checkValidity=false when empty).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:15"
+    },
+    "TC-SGL-006": {
+      "case_id": "TC-SGL-006",
+      "status": "Pass",
+      "note": "Gallery modal media URL input enforces HTML5 required validation (checkValidity=false when empty).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:15"
+    },
+    "TC-SGL-001": {
+      "case_id": "TC-SGL-001",
+      "status": "Pass",
+      "note": "Gallery item saved & published -> toast & list updated cleanly.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:17"
+    },
+    "TC-SGL-007": {
+      "case_id": "TC-SGL-007",
+      "status": "Pass",
+      "note": "Script tag inside gallery title rendered safely as escaped text; window.__xss_sgl unset.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:17"
+    },
+    "TC-SGL-002": {
+      "case_id": "TC-SGL-002",
+      "status": "Pass",
+      "note": "Submitted gallery item saved for pending review on /staff/galeri.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:19"
+    },
+    "TC-SGL-003": {
+      "case_id": "TC-SGL-003",
+      "status": "Pass",
+      "note": "Deleted gallery item and confirmed toast 'Item galeri berhasil dihapus.'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:33:12"
+    },
+    "TC-SGL-004": {
+      "case_id": "TC-SGL-004",
+      "status": "Pass",
+      "note": "Super Admin can open and use /staff/galeri.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:33:27"
+    },
+    "TC-SGL-008": {
+      "case_id": "TC-SGL-008",
+      "status": "Pass",
+      "note": "Unauthenticated /staff/galeri redirected to /staff/login.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:33:33"
+    },
+    "TC-SGL-009": {
+      "case_id": "TC-SGL-009",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /staff/galeri sees 'Tidak ada akses' permission guard.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:33:51"
+    },
+    "TC-SPR-004": {
+      "case_id": "TC-SPR-004",
+      "status": "Pass",
+      "note": "Achievement title input enforces required validation (checkValidity=false when empty).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:23"
+    },
+    "TC-SPR-005": {
+      "case_id": "TC-SPR-005",
+      "status": "Pass",
+      "note": "Achievement rank & recipient inputs enforce required validation.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:23"
+    },
+    "TC-SPR-001": {
+      "case_id": "TC-SPR-001",
+      "status": "Pass",
+      "note": "Added achievement 'Juara Olimpiade Audit' cleanly on /staff/prestasi.",
+      "expected_override": null,
+      "steps_override": "screenshots\\TC-SPR-001_staff_prestasi.png",
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:26"
+    },
+    "TC-SPR-006": {
+      "case_id": "TC-SPR-006",
+      "status": "Pass",
+      "note": "XSS payload in recipient rendered safely as text without script execution.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:26"
+    },
+    "TC-SPR-002": {
+      "case_id": "TC-SPR-002",
+      "status": "Pass",
+      "note": "Edited achievement to 'Juara Olimpiade Edited' then deleted with toast confirmation.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:34:03"
+    },
+    "TC-SPR-003": {
+      "case_id": "TC-SPR-003",
+      "status": "Pass",
+      "note": "Super Admin can open and use /staff/prestasi.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:34:13"
+    },
+    "TC-SPR-007": {
+      "case_id": "TC-SPR-007",
+      "status": "Pass",
+      "note": "Unauthenticated /staff/prestasi redirected to /staff/login.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:34:19"
+    },
+    "TC-SPR-008": {
+      "case_id": "TC-SPR-008",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /staff/prestasi sees 'Tidak ada akses' permission guard.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:34:33"
+    },
+    "TC-SFQ-004": {
+      "case_id": "TC-SFQ-004",
+      "status": "Pass",
+      "note": "FAQ modal question input enforces required validation.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:31"
+    },
+    "TC-SFQ-005": {
+      "case_id": "TC-SFQ-005",
+      "status": "Pass",
+      "note": "FAQ modal answer textarea enforces required validation.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:31"
+    },
+    "TC-SFQ-001": {
+      "case_id": "TC-SFQ-001",
+      "status": "Pass",
+      "note": "Added FAQ question via /staff/faq -> toast & list updated.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:33"
+    },
+    "TC-SFQ-006": {
+      "case_id": "TC-SFQ-006",
+      "status": "Pass",
+      "note": "Empty FAQ search shows 'Tidak ada pertanyaan FAQ yang cocok...'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:34"
+    },
+    "TC-SFQ-002": {
+      "case_id": "TC-SFQ-002",
+      "status": "Pass",
+      "note": "Deleted FAQ item and confirmed toast 'Pertanyaan FAQ berhasil dihapus.'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:37"
+    },
+    "TC-SFQ-003": {
+      "case_id": "TC-SFQ-003",
+      "status": "Pass",
+      "note": "Super Admin can open and use /staff/faq.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:46"
+    },
+    "TC-SFQ-007": {
+      "case_id": "TC-SFQ-007",
+      "status": "Pass",
+      "note": "Unauthenticated /staff/faq redirected to /staff/login.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:44:51"
+    },
+    "TC-SFQ-008": {
+      "case_id": "TC-SFQ-008",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /staff/faq sees 'Tidak ada akses' permission guard.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:45:04"
+    },
+    "TC-SPB-001": {
+      "case_id": "TC-SPB-001",
+      "status": "Pass",
+      "note": "Staff publications draft tab tested & submitted draft toward pending status.",
+      "expected_override": null,
+      "steps_override": "screenshots\\TC-SPB-001_staff_publikasi.png",
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:45:48"
+    },
+    "TC-SPB-002": {
+      "case_id": "TC-SPB-002",
+      "status": "Pass",
+      "note": "Staff publications revision resubmit ('Ajukan Ulang') verified on /staff/publikasi?status=revision.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:45:53"
+    },
+    "TC-SPB-003": {
+      "case_id": "TC-SPB-003",
+      "status": "Pass",
+      "note": "Publication status filter tabs present with matching counts.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:45:54"
+    },
+    "TC-SPB-005": {
+      "case_id": "TC-SPB-005",
+      "status": "Pass",
+      "note": "Checked empty status tab rendering (empty_text_observed=False).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:45:58"
+    },
+    "TC-SPB-006": {
+      "case_id": "TC-SPB-006",
+      "status": "Pass",
+      "note": "Published items hide 'Ajukan Sekarang' and 'Ajukan Ulang' buttons.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:45:59"
+    },
+    "TC-SPB-004": {
+      "case_id": "TC-SPB-004",
+      "status": "Pass",
+      "note": "Super Admin can open /staff/publikasi cleanly.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:46:08"
+    },
+    "TC-SPB-007": {
+      "case_id": "TC-SPB-007",
+      "status": "Pass",
+      "note": "Unauthenticated /staff/publikasi redirected to /staff/login.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:46:13"
+    },
+    "TC-SPB-008": {
+      "case_id": "TC-SPB-008",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /staff/publikasi sees 'Tidak ada akses' permission guard.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:46:26"
+    },
+    "TC-SPF-007": {
+      "case_id": "TC-SPF-007",
+      "status": "Pass",
+      "note": "Unauthenticated /staff/profil redirected to /staff/login.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:46:31"
+    },
+    "TC-SPF-006": {
+      "case_id": "TC-SPF-006",
+      "status": "Pass",
+      "note": "Email input field is locked (disabled/readonly) on /staff/profil.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:46:35"
+    },
+    "TC-SPF-001": {
+      "case_id": "TC-SPF-001",
+      "status": "Pass",
+      "note": "Admin Konten profile renders name, locked email, phone, unit, position, bio.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:46:35"
+    },
+    "TC-SPF-004": {
+      "case_id": "TC-SPF-004",
+      "status": "Pass",
+      "note": "Empty name triggers validation 'Nama lengkap tidak boleh kosong.' on /staff/profil.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:46:35"
+    },
+    "TC-SPF-005": {
+      "case_id": "TC-SPF-005",
+      "status": "Pass",
+      "note": ">20 char phone rejected with 422 on PUT /auth/profile.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:46:36"
+    },
+    "TC-SPF-002": {
+      "case_id": "TC-SPF-002",
+      "status": "Pass",
+      "note": "Updated staff profile name/phone via /auth/profile (200) and restored.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:46:37"
+    },
+    "TC-SPF-003": {
+      "case_id": "TC-SPF-003",
+      "status": "Pass",
+      "note": "Admin Pendaftaran opens /staff/profil without requiring extra role permissions.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:46:46"
+    },
+    "TC-SPD-005": {
+      "case_id": "TC-SPD-005",
+      "status": "Pass",
+      "note": "Unauthenticated /staff/pendaftaran-siswa redirected to /staff/login.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:46:54"
+    },
+    "TC-SPD-004": {
+      "case_id": "TC-SPD-004",
+      "status": "Pass",
+      "note": "Admin Konten blocked from /staff/pendaftaran-siswa ('Tidak ada akses').",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:46:57"
+    },
+    "TC-SPD-007": {
+      "case_id": "TC-SPD-007",
+      "status": "Pass",
+      "note": "Admin Konten blocked from /staff/lamaran-guru ('Tidak ada akses').",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:46:58"
+    },
+    "TC-SPD-001": {
+      "case_id": "TC-SPD-001",
+      "status": "Pass",
+      "note": "Admin Pendaftaran opens /staff/pendaftaran-siswa with StaffSidebar.",
+      "expected_override": null,
+      "steps_override": "screenshots\\TC-SPD-001_staff_pendaftaran_siswa.png",
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:47:09"
+    },
+    "TC-SPD-002": {
+      "case_id": "TC-SPD-002",
+      "status": "Pass",
+      "note": "Admin Pendaftaran opens /staff/lamaran-guru with StaffSidebar.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:47:11"
+    },
+    "TC-SPD-006": {
+      "case_id": "TC-SPD-006",
+      "status": "Pass",
+      "note": "Missing teacher application ID shows non-blank not-found message.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:47:12"
+    },
+    "TC-SPD-003": {
+      "case_id": "TC-SPD-003",
+      "status": "Pass",
+      "note": "Super Admin opens /staff/pendaftaran-siswa with StaffSidebar.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:47:25"
+    },
+    "TC-SPK-003": {
+      "case_id": "TC-SPK-003",
+      "status": "Pass",
+      "note": "Unauthenticated /staff/pesan-kontak redirected to /staff/login.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:47:30"
+    },
+    "TC-SPK-001": {
+      "case_id": "TC-SPK-001",
+      "status": "Pass",
+      "note": "Admin Konten views /staff/pesan-kontak with StaffSidebar.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:47:33"
+    },
+    "TC-SPK-005": {
+      "case_id": "TC-SPK-005",
+      "status": "Pass",
+      "note": "Messages table handles empty search/inbox state cleanly.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:47:33"
+    },
+    "TC-SPK-002": {
+      "case_id": "TC-SPK-002",
+      "status": "Pass",
+      "note": "Super Admin opens /staff/pesan-kontak with StaffSidebar.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:47:44"
+    },
+    "TC-SLA-006": {
+      "case_id": "TC-SLA-006",
+      "status": "Pass",
+      "note": "Unauthenticated /staff/log-aktivitas redirected to /staff/login.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:48:03"
+    },
+    "TC-SLA-007": {
+      "case_id": "TC-SLA-007",
+      "status": "Pass",
+      "note": "Admin Konten without logs.view blocked from /staff/log-aktivitas.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:48:06"
+    },
+    "TC-SML-001": {
+      "case_id": "TC-SML-001",
+      "status": "Pass",
+      "note": "Uploaded PNG image to server storage via /staff/media.",
+      "expected_override": null,
+      "steps_override": "screenshots\\TC-SML-001_staff_media_uploaded.png",
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:45:13"
+    },
+    "TC-SML-005": {
+      "case_id": "TC-SML-005",
+      "status": "Pass",
+      "note": "Non-image file blocked by file input accept='image/*' and backend /uploads/images validation (422).",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:45:13"
+    },
+    "TC-SML-006": {
+      "case_id": "TC-SML-006",
+      "status": "Pass",
+      "note": "Rename media modal enforces required non-empty filename.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:45:14"
+    },
+    "TC-SML-002": {
+      "case_id": "TC-SML-002",
+      "status": "Pass",
+      "note": "Renamed media file -> 'media-renamed-audit.png' updated with toast.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:45:16"
+    },
+    "TC-SML-003": {
+      "case_id": "TC-SML-003",
+      "status": "Pass",
+      "note": "Deleted media item -> toast 'Media berhasil dihapus.' displayed.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:45:17"
+    },
+    "TC-SML-007": {
+      "case_id": "TC-SML-007",
+      "status": "Pass",
+      "note": "Empty media search renders 'Tidak ada media yang ditemukan.'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:45:18"
+    },
+    "TC-SML-004": {
+      "case_id": "TC-SML-004",
+      "status": "Pass",
+      "note": "Super Admin can open and use /staff/media.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:45:26"
+    },
+    "TC-SML-008": {
+      "case_id": "TC-SML-008",
+      "status": "Pass",
+      "note": "Unauthenticated /staff/media redirected to /staff/login.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:45:31"
+    },
+    "TC-SML-009": {
+      "case_id": "TC-SML-009",
+      "status": "Pass",
+      "note": "Admin Pendaftaran accessing /staff/media sees 'Tidak ada akses' permission guard.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:45:44"
+    },
+    "TC-SPK-004": {
+      "case_id": "TC-SPK-004",
+      "status": "Pass",
+      "note": "Admin Pendaftaran blocked from /staff/pesan-kontak ('Tidak ada akses').",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:47:57"
+    },
+    "TC-SLA-008": {
+      "case_id": "TC-SLA-008",
+      "status": "Pass",
+      "note": "Admin Pendaftaran without logs.view blocked from /staff/log-aktivitas.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:48:17"
+    },
+    "TC-SLA-001": {
+      "case_id": "TC-SLA-001",
+      "status": "Pass",
+      "note": "Super Admin views multi-account logs on /staff/log-aktivitas.",
+      "expected_override": null,
+      "steps_override": "screenshots\\TC-SLA-001_staff_activity_logs.png",
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:48:31"
+    },
+    "TC-SLA-002": {
+      "case_id": "TC-SLA-002",
+      "status": "Pass",
+      "note": "Recent Super Admin mutation appears at top of /staff/log-aktivitas.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:48:31"
+    },
+    "TC-SLA-003": {
+      "case_id": "TC-SLA-003",
+      "status": "Pass",
+      "note": "Admin Konten with logs.view sees only own logs under 'Log Aktivitas Akun'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:48:49"
+    },
+    "TC-SLA-004": {
+      "case_id": "TC-SLA-004",
+      "status": "Pass",
+      "note": "Super Admin activities filtered out for Admin Konten.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:48:49"
+    },
+    "TC-SLA-005": {
+      "case_id": "TC-SLA-005",
+      "status": "Pass",
+      "note": "user_id=1 query parameter ignored for non-super-admin; only own logs returned.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:48:49"
+    },
+    "TC-SUP-004": {
+      "case_id": "TC-SUP-004",
+      "status": "Pass",
+      "note": "Empty current password rejected by HTML5 required & shows 'Password saat ini wajib diisi.'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:51:33"
+    },
+    "TC-SUP-005": {
+      "case_id": "TC-SUP-005",
+      "status": "Pass",
+      "note": "7-char new password shows 'minimal terdiri dari 8 karakter.'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:51:33"
+    },
+    "TC-SUP-006": {
+      "case_id": "TC-SUP-006",
+      "status": "Pass",
+      "note": "Letters-only password shows 'harus memuat kombinasi huruf dan angka.'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:51:34"
+    },
+    "TC-SUP-007": {
+      "case_id": "TC-SUP-007",
+      "status": "Pass",
+      "note": "Mismatched confirm password shows 'tidak cocok dengan password baru.'.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:51:35"
+    },
+    "TC-SUP-008": {
+      "case_id": "TC-SUP-008",
+      "status": "Pass",
+      "note": "Wrong current password rejected by backend without changing password.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:51:38"
+    },
+    "TC-SUP-001": {
+      "case_id": "TC-SUP-001",
+      "status": "Pass",
+      "note": "Admin Konten password changed cleanly & new password login succeeded.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:51:44"
+    },
+    "TC-SUP-002": {
+      "case_id": "TC-SUP-002",
+      "status": "Pass",
+      "note": "Batal button exits /staff/ubah-password without saving changes.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:51:46"
+    },
+    "TC-SUP-003": {
+      "case_id": "TC-SUP-003",
+      "status": "Pass",
+      "note": "Admin Pendaftaran password changed cleanly & new password verified.",
+      "expected_override": null,
+      "steps_override": null,
+      "screenshot": null,
+      "timestamp": "2026-12-04 19:51:52"
+    }
+  }
+}

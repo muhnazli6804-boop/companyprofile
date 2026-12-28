@@ -38,6 +38,11 @@ class SettingController extends Controller
         ]);
 
         $settings = $request->input('settings');
+        if (array_key_exists('site_name', $settings) && trim((string) ($settings['site_name'] ?? '')) === '') {
+            throw ValidationException::withMessages([
+                'settings.site_name' => ['Nama resmi lembaga wajib diisi dan tidak boleh kosong.'],
+            ]);
+        }
         $user = $request->user();
         $isSettingsAdmin = $user && ($user->hasRole('super_admin') || $user->hasPermission('settings.manage'));
         $isContentStaff = $user && $user->hasPermission('content.manage');

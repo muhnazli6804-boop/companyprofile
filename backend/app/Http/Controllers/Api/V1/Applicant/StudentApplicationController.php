@@ -13,6 +13,7 @@ use App\Models\RegistrationPeriod;
 use App\Models\Student;
 use App\Models\StudentApplication;
 use App\Notifications\ApplicationSubmittedNotification;
+use App\Services\QuotaService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -73,6 +74,13 @@ class StudentApplicationController extends Controller
                 ], 409);
             }
             $periodId = $period->id;
+        }
+
+        if (QuotaService::isQuotaFull((int) $periodId, (int) $validated['education_unit_id'])) {
+            return response()->json([
+                'message' => 'Kuota pendaftaran pada jenjang pendidikan ini telah penuh.',
+                'code' => 'REGISTRATION_QUOTA_FULL',
+            ], 409);
         }
 
         $application = StudentApplication::create([
@@ -309,6 +317,13 @@ class StudentApplicationController extends Controller
             return response()->json([
                 'message' => 'Pendaftaran ini sudah diserahkan.',
                 'code' => 'ALREADY_SUBMITTED',
+            ], 409);
+        }
+
+        if (QuotaService::isQuotaFull((int) $application->registration_period_id, (int) $application->education_unit_id)) {
+            return response()->json([
+                'message' => 'Kuota pendaftaran pada jenjang pendidikan ini telah penuh.',
+                'code' => 'REGISTRATION_QUOTA_FULL',
             ], 409);
         }
 

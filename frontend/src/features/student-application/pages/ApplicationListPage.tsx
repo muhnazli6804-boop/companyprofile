@@ -126,13 +126,21 @@ export const ApplicationListPage: React.FC = () => {
             </p>
           </div>
 
-          <Link
-            to="/pendaftaran"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary text-white font-sans font-bold text-sm rounded-control hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-sm self-start sm:self-auto"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Pendaftaran Baru</span>
-          </Link>
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <Link
+              to="/akun/profil"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white text-ink border border-line font-sans font-semibold text-sm rounded-control hover:border-primary hover:text-primary transition-colors"
+            >
+              <span>Profil Saya</span>
+            </Link>
+            <Link
+              to="/pendaftaran"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary text-white font-sans font-bold text-sm rounded-control hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-sm"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Pendaftaran Baru</span>
+            </Link>
+          </div>
         </div>
 
         {error && (

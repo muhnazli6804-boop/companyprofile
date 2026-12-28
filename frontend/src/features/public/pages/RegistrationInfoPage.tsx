@@ -135,7 +135,7 @@ export const RegistrationInfoPage: React.FC = () => {
 
             <div className="flex items-center gap-3">
               <Link
-                to="/pendaftaran/siswa"
+                to="/pendaftaran/murid"
                 className="px-6 py-3 rounded-control bg-navy text-white hover:bg-navy/90 font-bold text-sm shadow-md transition-all flex items-center gap-2"
               >
                 <GraduationCap className="w-4 h-4 text-star" />
@@ -454,7 +454,7 @@ export const RegistrationInfoPage: React.FC = () => {
               Kirim Pesan Pertanyaan
             </Link>
             <Link
-              to="/pendaftaran/siswa"
+              to="/pendaftaran/murid"
               className="px-5 py-2.5 rounded-control bg-primary hover:bg-primary/90 text-white font-bold text-xs shadow-sm transition-colors"
             >
               Mulai Pendaftaran Siswa

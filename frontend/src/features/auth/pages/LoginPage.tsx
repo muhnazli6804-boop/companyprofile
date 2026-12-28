@@ -46,15 +46,18 @@ export const LoginPage: React.FC = () => {
       if (res.data.data?.user_type === 'admin') {
         // Admin hanya memakai cookie sesi: buang token Bearer basi, tunggu /auth/me sebelum pindah.
         localStorage.removeItem('auth_token');
+        localStorage.setItem('auth_session_hint', '1');
         let destination = '/admin/dashboard';
         try {
           const meRes = await apiClient.get<ApiResponse<User>>('/auth/me');
           if (meRes.data?.data) {
             queryClient.setQueryData(['currentUser'], meRes.data.data);
             const userRoles = meRes.data.data.roles || [];
-            // Role Staf diarahkan langsung ke Dashboard Staff, role Guru & Superadmin ke /admin/dashboard
+            // Role Staf ke /staff/dashboard, role Guru ke /guru/dashboard, Superadmin & Admin lain ke /admin/dashboard
             if (userRoles.includes('staff') && !userRoles.includes('super_admin')) {
               destination = '/staff/dashboard';
+            } else if (userRoles.includes('guru') && !userRoles.includes('super_admin')) {
+              destination = '/guru/dashboard';
             }
           }
         } catch {
@@ -113,7 +116,7 @@ export const LoginPage: React.FC = () => {
           Masuk ke Akun
         </h1>
         <p className="font-sans text-sm text-muted">
-          Masuk sebagai pendaftar atau administrator Yayasan Padindi.
+          Silakan masukkan email dan kata sandi akun yang telah dibuat.
         </p>
       </div>
 
@@ -194,7 +197,7 @@ export const LoginPage: React.FC = () => {
         </Button>
       </form>
 
-      <div className="mt-8 pt-6 border-t border-line text-center space-y-3">
+      <div className="mt-8 pt-6 border-t border-line text-center">
         <p className="font-sans text-sm text-muted">
           Belum memiliki akun?{' '}
           <Link
@@ -204,16 +207,6 @@ export const LoginPage: React.FC = () => {
             Daftar akun baru
           </Link>
         </p>
-
-        <div className="pt-3 border-t border-dashed border-line">
-          <Link
-            to="/staff/login"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-blue-700 bg-slate-50 hover:bg-blue-50 px-3 py-1.5 rounded-full border border-slate-200 transition"
-          >
-            <span>Masuk sebagai Guru atau Staf Yayasan</span>
-            <span aria-hidden="true">&rarr;</span>
-          </Link>
-        </div>
       </div>
     </div>
   );

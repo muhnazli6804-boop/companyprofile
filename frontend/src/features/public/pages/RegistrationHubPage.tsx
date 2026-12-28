@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { SeoHead } from '@/components/seo/SeoHead';
 import { StatusRibbon } from '@/components/brand/StatusRibbon';
 import { useRegistrationInfo } from '@/features/public/hooks';
-import { GraduationCap, Briefcase, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { GraduationCap, Briefcase, ArrowRight, CheckCircle2, ClipboardList } from 'lucide-react';
 
 export const RegistrationHubPage: React.FC = () => {
   const { data: regInfo } = useRegistrationInfo();
@@ -48,6 +48,34 @@ export const RegistrationHubPage: React.FC = () => {
           <p className="font-sans text-base md:text-lg text-muted leading-relaxed">
             Selamat datang di portal pendaftaran terpadu Yayasan Padindi. Silakan pilih jalur pendaftaran yang sesuai dengan kebutuhan Anda.
           </p>
+        </div>
+
+        {/* Akses Cepat Pendaftaran Saya di dalam menu Pendaftaran */}
+        <div className="max-w-4xl mx-auto mb-8">
+          <div className="bg-white border-2 border-primary/20 rounded-panel p-5 md:p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-panel bg-tint-100 flex items-center justify-center text-primary flex-shrink-0">
+                <ClipboardList className="w-6 h-6" />
+              </div>
+              <div>
+                <h2 className="font-display font-semibold text-xl text-ink mb-1">
+                  Pendaftaran Saya
+                </h2>
+                <p className="font-sans text-sm text-muted leading-relaxed">
+                  Pantau status verifikasi, lanjutkan draf formulir, unduh bukti pendaftaran, atau unggah berkas revisi Anda.
+                </p>
+              </div>
+            </div>
+
+            <Link
+              to="/akun/pendaftaran"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-control bg-tint-100 text-primary font-sans font-bold text-sm hover:bg-primary hover:text-white transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              style={{ minHeight: 44 }}
+            >
+              <span>Buka Pendaftaran Saya</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
 
         {/* Pilihan Pendaftaran: Murid vs Guru */}

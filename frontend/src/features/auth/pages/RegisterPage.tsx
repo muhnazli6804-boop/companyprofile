@@ -15,7 +15,13 @@ const registerSchema = z
   .object({
     name: z.string().min(2, 'Nama lengkap minimal 2 karakter').max(150),
     email: z.string().min(1, 'Email wajib diisi').email('Format email tidak valid'),
-    phone: z.string().min(8, 'Nomor telepon/WhatsApp minimal 8 digit').max(20),
+    phone: z
+      .string()
+      .trim()
+      .max(20, 'Nomor telepon/WhatsApp maksimal 20 karakter')
+      .refine((v) => v === '' || v.length >= 8, 'Nomor telepon/WhatsApp minimal 8 digit')
+      .optional()
+      .or(z.literal('')),
     password: z.string().min(8, 'Kata sandi minimal 8 karakter'),
     password_confirmation: z.string().min(1, 'Konfirmasi kata sandi wajib diisi'),
   })
@@ -47,7 +53,11 @@ export const RegisterPage: React.FC = () => {
   const onSubmit = async (data: RegisterFormData) => {
     setServerError(null);
     try {
-      const res = await apiClient.post('/auth/register', data);
+      const payload = {
+        ...data,
+        phone: data.phone && data.phone.trim() ? data.phone.trim() : null,
+      };
+      const res = await apiClient.post('/auth/register', payload);
       const token = res.data.data?.token;
       if (token) {
         localStorage.setItem('auth_token', token);
@@ -159,7 +169,7 @@ export const RegisterPage: React.FC = () => {
           label="Nomor Telepon / WhatsApp"
           type="tel"
           autoComplete="tel"
-          placeholder="081234567890"
+          placeholder="081234567890 (opsional)"
           error={errors.phone?.message}
           {...register('phone')}
         />

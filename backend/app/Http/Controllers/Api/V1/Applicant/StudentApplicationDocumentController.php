@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Document;
 use App\Models\DocumentRequirement;
 use App\Models\StudentApplication;
+use App\Services\DocumentValidationService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -91,48 +92,9 @@ class StudentApplicationDocumentController extends Controller
 
         $maxSizeKb = $req ? $req->max_size_kb : 2048;
         $allowedMimes = $req ? $req->allowed_mimes : 'pdf,jpg,jpeg,png';
-        $allowedMimesList = array_map('trim', explode(',', strtolower($allowedMimes)));
 
-        // Cek ukuran berkas (size in bytes / 1024)
-        if (($file->getSize() / 1024) > $maxSizeKb) {
-            $maxMb = round($maxSizeKb / 1024, 1);
-
-            return response()->json([
-                'message' => "Ukuran berkas melebihi batas maksimal ({$maxMb} MB).",
-                'code' => 'FILE_TOO_LARGE',
-                'errors' => [
-                    'file' => ["Ukuran berkas melebihi batas maksimal {$maxMb} MB."],
-                ],
-            ], 422);
-        }
-
-        // Cek ekstensi / MIME dari file nyata
-        $extension = strtolower($file->getClientOriginalExtension());
-        $mime = $file->getMimeType();
-
-        $validMimes = [
-            'pdf' => 'application/pdf',
-            'jpg' => 'image/jpeg',
-            'jpeg' => 'image/jpeg',
-            'png' => 'image/png',
-        ];
-
-        $matchedExt = null;
-        foreach ($allowedMimesList as $allowed) {
-            if ($extension === $allowed || (isset($validMimes[$allowed]) && $mime === $validMimes[$allowed])) {
-                $matchedExt = $allowed;
-                break;
-            }
-        }
-
-        if (! $matchedExt) {
-            return response()->json([
-                'message' => "Format berkas tidak diizinkan. Format yang diperbolehkan: {$allowedMimes}.",
-                'code' => 'INVALID_FILE_TYPE',
-                'errors' => [
-                    'file' => ["Format berkas tidak diizinkan. Gunakan {$allowedMimes}."],
-                ],
-            ], 422);
+        if ($validationError = DocumentValidationService::validateUploadedFile($file, $maxSizeKb, $allowedMimes)) {
+            return $validationError;
         }
 
         // Simpan ke private disk
@@ -158,7 +120,7 @@ class StudentApplicationDocumentController extends Controller
             'disk' => 'private',
             'path' => $path,
             'original_name' => $file->getClientOriginalName(),
-            'mime_type' => $mime,
+            'mime_type' => $file->getMimeType(),
             'size_bytes' => $file->getSize(),
             'verification_status' => DocumentVerificationStatus::PENDING,
         ]);

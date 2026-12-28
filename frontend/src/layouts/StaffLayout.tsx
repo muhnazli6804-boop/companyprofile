@@ -65,9 +65,10 @@ export const StaffLayout: React.FC = () => {
       // fallback
     }
     localStorage.removeItem('auth_token');
+    localStorage.removeItem('auth_session_hint');
     queryClient.clear();
     await ensureCsrfCookie();
-    navigate('/staff/login', { replace: true });
+    navigate('/masuk', { replace: true });
   };
 
   // Tentukan judul halaman berdasarkan rute
@@ -144,7 +145,7 @@ export const StaffLayout: React.FC = () => {
           pageTitle={getPageTitle()}
         />
 
-        <main id="staff-main-content" className="flex-1 p-4 md:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main id="staff-main-content" inert={mobileDrawerOpen} className="flex-1 p-4 md:p-6">
           <Outlet />
         </main>
       </div>

@@ -27,7 +27,6 @@ export const StaffLoginPage: React.FC = () => {
   const {
     register,
     handleSubmit,
-    setValue,
     setError,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormData>({
@@ -42,15 +41,16 @@ export const StaffLoginPage: React.FC = () => {
 
       if (res.data.data?.user_type === 'admin') {
         localStorage.removeItem('auth_token');
+        localStorage.setItem('auth_session_hint', '1');
         let destination = '/staff/dashboard';
         try {
           const meRes = await apiClient.get<ApiResponse<User>>('/auth/me');
           if (meRes.data?.data) {
             queryClient.setQueryData(['currentUser'], meRes.data.data);
             const userRoles = meRes.data.data.roles || [];
-            // Akun guru memiliki dashboard tersendiri di /admin/dashboard
+            // Akun guru memiliki dashboard tersendiri di /guru/dashboard
             if (userRoles.includes('guru') && !userRoles.includes('staff') && !userRoles.includes('super_admin')) {
-              destination = '/admin/dashboard';
+              destination = '/guru/dashboard';
             }
           }
         } catch {
@@ -61,12 +61,22 @@ export const StaffLoginPage: React.FC = () => {
         return;
       }
 
-      // Akun pendaftar umum diarahkan ke akun / dicegah di portal staf
+      // Akun pendaftar umum tidak diizinkan masuk melalui Portal Staf:
+      // jangan simpan token, segera akhiri sesi di server, lalu tampilkan pesan penolakan.
+      localStorage.removeItem('auth_token');
+      localStorage.removeItem('auth_session_hint');
       const token = res.data.data?.token;
-      if (token) {
-        localStorage.setItem('auth_token', token);
+      try {
+        await apiClient.post(
+          '/auth/logout',
+          {},
+          token ? { headers: { Authorization: `Bearer ${token}` } } : undefined,
+        );
+      } catch {
+        // abaikan galat logout saat pembersihan
       }
-      await queryClient.invalidateQueries({ queryKey: ['currentUser'] });
+      queryClient.setQueryData(['currentUser'], null);
+      queryClient.removeQueries({ queryKey: ['currentUser'] });
       setServerError('Akun ini terdaftar sebagai pendaftar murid/guru umum. Halaman ini khusus untuk Akun Staf Tata Usaha.');
     } catch (err: unknown) {
       const errObj = err as {
@@ -94,11 +104,6 @@ export const StaffLoginPage: React.FC = () => {
         setServerError(errObj.response?.data?.message || 'Email atau kata sandi salah. Silakan periksa kembali.');
       }
     }
-  };
-
-  const fillDemo = (email: string) => {
-    setValue('email', email, { shouldValidate: true });
-    setValue('password', 'password123', { shouldValidate: true });
   };
 
   return (
@@ -130,7 +135,7 @@ export const StaffLoginPage: React.FC = () => {
           label="Alamat Email"
           type="email"
           autoComplete="email"
-          placeholder="guru@padindi.id atau staff@padindi.id"
+          placeholder="nama@padindi.id"
           error={errors.email?.message}
           {...register('email')}
         />
@@ -185,31 +190,6 @@ export const StaffLoginPage: React.FC = () => {
           <p className="mt-0.5">
             Akun Staf didaftarkan oleh Administrator Yayasan dan tidak dapat melakukan registrasi mandiri. Silakan hubungi Administrator jika belum memiliki akses.
           </p>
-        </div>
-      </div>
-
-      {/* Akses Cepat Akun Demo */}
-      <div className="mt-6 pt-5 border-t border-line text-center">
-        <p className="font-sans text-xs text-muted mb-2.5">
-          Akses Cepat Akun Demo (Uji Coba):
-        </p>
-        <div className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => fillDemo('staff@padindi.id')}
-            className="px-3 py-2 text-xs rounded-control bg-tint-50 hover:bg-tint-100 text-ink border border-line text-left transition"
-          >
-            <div className="font-bold text-primary">Akun Staf</div>
-            <div className="text-[11px] text-muted">staff@padindi.id (Portal Staf)</div>
-          </button>
-          <button
-            type="button"
-            onClick={() => fillDemo('guru@padindi.id')}
-            className="px-3 py-2 text-xs rounded-control bg-tint-50 hover:bg-tint-100 text-ink border border-line text-left transition"
-          >
-            <div className="font-bold text-primary">Akun Guru</div>
-            <div className="text-[11px] text-muted">guru@padindi.id (Dashboard Guru)</div>
-          </button>
         </div>
       </div>
 
