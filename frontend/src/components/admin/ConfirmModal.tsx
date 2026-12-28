@@ -17,7 +17,20 @@ export interface ConfirmModalProps {
   isLoading?: boolean;
 }
 
-export const ConfirmModal: React.FC<ConfirmModalProps> = ({
+// Bentuk props lama yang masih dipakai 4 halaman admin. Karena `open` tidak pernah
+// terisi, modalnya tidak pernah tampil (bug lama, lihat laporan). Dipertahankan agar
+// perilaku tidak berubah; hapus saat pemanggil dimigrasi ke ConfirmModalProps.
+interface LegacyConfirmModalProps
+  extends Omit<ConfirmModalProps, 'open' | 'description'> {
+  open?: undefined;
+  description?: undefined;
+  isOpen: boolean;
+  message: string;
+  confirmText?: string;
+  variant?: string;
+}
+
+export const ConfirmModal: React.FC<ConfirmModalProps | LegacyConfirmModalProps> = ({
   open,
   onClose,
   onConfirm,

@@ -77,7 +77,7 @@ export const ApplicationStatusPage: React.FC = () => {
   const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const [isUploadingDoc, setIsUploadingDoc] = useState<number | null>(null);
+  const [isUploadingDoc] = useState<number | null>(null);
   const [isResubmitting, setIsResubmitting] = useState(false);
   const [isDownloadingReceipt, setIsDownloadingReceipt] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -128,27 +128,6 @@ export const ApplicationStatusPage: React.FC = () => {
   useEffect(() => {
     loadData();
   }, [loadData]);
-
-  const handleReplaceDocument = async (doc: DocumentItem | TeacherDocumentItem, file: File) => {
-    if (!id) return;
-    try {
-      setIsUploadingDoc(doc.id);
-      setActionError(null);
-      setActionSuccess(null);
-      if (isTeacher) {
-        await uploadTeacherDocument(id, file, doc.document_type, doc.sequence);
-      } else {
-        await uploadStudentDocument(id, file, doc.document_type, doc.sequence);
-      }
-      setActionSuccess(`Berkas ${getDocumentTypeLabel(doc.document_type, isTeacher)} berhasil diunggah ulang.`);
-      await loadData();
-    } catch (err: unknown) {
-      const errObj = err as { response?: { data?: { message?: string } } };
-      setActionError(errObj.response?.data?.message || 'Gagal mengunggah dokumen perbaikan.');
-    } finally {
-      setIsUploadingDoc(null);
-    }
-  };
 
   const handleConfirmReplaceDocument = async (e: React.FormEvent) => {
     e.preventDefault();

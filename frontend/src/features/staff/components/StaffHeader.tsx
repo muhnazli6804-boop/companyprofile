@@ -14,7 +14,6 @@ interface StaffHeaderProps {
 }
 
 export const StaffHeader: React.FC<StaffHeaderProps> = ({
-  drawerOpen,
   onOpenDrawer,
   isCollapsed,
   onExpandSidebar,

@@ -1,16 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import {
   Trophy,
-  Medal,
   Plus,
   Edit,
   Trash2,
   Eye,
-  Calendar,
-  CheckCircle2,
-  Clock,
-  AlertTriangle,
-  FileEdit,
   X,
   User,
 } from 'lucide-react';

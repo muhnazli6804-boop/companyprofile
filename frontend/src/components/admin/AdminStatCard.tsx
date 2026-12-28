@@ -11,6 +11,7 @@ export interface AdminStatCardProps {
   trend?: string;
   trendUp?: boolean;
   href?: string;
+  badge?: { text: string; variant: string }; // dikirim MessagesPage, tidak dirender (bug lama)
   variant?: 'primary' | 'navy' | 'leaf' | 'warning' | 'danger' | 'default';
 }
 

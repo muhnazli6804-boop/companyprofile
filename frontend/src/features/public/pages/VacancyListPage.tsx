@@ -4,10 +4,7 @@ import { SeoHead } from '@/components/seo/SeoHead';
 import { useVacancies, usePublicSettings, useRegistrationInfo } from '@/features/public/hooks';
 import {
   Briefcase,
-  GraduationCap,
-  Calendar,
   Clock,
-  MapPin,
   CheckCircle2,
   ArrowRight,
   BookOpen,

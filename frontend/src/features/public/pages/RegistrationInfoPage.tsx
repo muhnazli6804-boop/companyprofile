@@ -6,22 +6,18 @@ import { useRegistrationInfo, usePublicSettings } from '@/features/public/hooks'
 import {
   GraduationCap,
   Calendar,
-  CheckCircle2,
   FileText,
-  Users,
   ArrowRight,
   Clock,
   Sparkles,
-  Info,
   Phone,
   Mail,
-  HelpCircle,
   ChevronRight,
   Check,
 } from 'lucide-react';
 
 export const RegistrationInfoPage: React.FC = () => {
-  const { data: regInfo, isLoading } = useRegistrationInfo();
+  const { data: regInfo } = useRegistrationInfo();
   const { data: settings } = usePublicSettings();
   const [selectedUnitId, setSelectedUnitId] = useState<number | null>(null);
 

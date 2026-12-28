@@ -9,21 +9,18 @@ import {
   PlusCircle,
   FolderPlus,
   ArrowUpRight,
-  CheckCircle2,
   Clock,
   ChevronRight,
   Sparkles,
   TrendingUp,
   BookOpen,
   MessageSquare,
-  ArrowRight,
   Users,
   GraduationCap,
   CalendarRange,
   ShieldCheck,
   Building2,
   Globe,
-  FileCheck2,
 } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { SeoHead } from '@/components/seo/SeoHead';

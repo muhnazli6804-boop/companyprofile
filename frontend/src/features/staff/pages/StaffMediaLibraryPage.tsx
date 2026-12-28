@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
-  FolderOpen,
   Upload,
   Search,
-  Filter,
   Image as ImageIcon,
   Video,
   FileText,
@@ -11,9 +9,7 @@ import {
   Check,
   Trash2,
   Edit2,
-  Eye,
   X,
-  ExternalLink,
 } from 'lucide-react';
 import { staffStore, type MediaFileItem } from '../services/staffContentStore';
 import { Button } from '@/components/ui/Button';

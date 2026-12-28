@@ -192,7 +192,7 @@ export const AboutPage: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-              {orgMembers.map((member) => (
+              {orgMembers?.map((member) => (
                 <div
                   key={member.id}
                   className="bg-paper p-4 rounded-lg border border-navy/10 text-center flex flex-col items-center space-y-3"

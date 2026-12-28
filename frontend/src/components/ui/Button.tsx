@@ -20,11 +20,13 @@ export type ButtonVariant =
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant;
+  // 'outline' dipakai di banyak halaman tetapi belum punya gaya (bug lama, lihat laporan).
+  variant?: ButtonVariant | 'outline';
+  size?: 'sm'; // diteruskan apa adanya ke <button>; belum ada gaya ukuran
   isLoading?: boolean;
 }
 
-const variantStyles: Record<ButtonVariant, string> = {
+const variantStyles: Partial<Record<ButtonVariant | 'outline', string>> = {
   primary: `
     bg-primary text-white
     hover:bg-primary-hover
