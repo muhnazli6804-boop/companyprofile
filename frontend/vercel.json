@@ -1,4 +1,4 @@
-﻿{
+{
   "rewrites": [
     { "source": "/api/:path*", "destination": "https://companyprofile-production-376cdca6.up.railway.app/api/:path*" },
     { "source": "/sanctum/:path*", "destination": "https://companyprofile-production-376cdca6.up.railway.app/sanctum/:path*" },
