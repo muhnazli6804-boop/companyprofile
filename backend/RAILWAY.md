@@ -37,7 +37,7 @@ sehingga cookie login berada di satu domain (domain Vercel). Jangan commit nilai
 | `RAILPACK_SKIP_MIGRATIONS` | `true` (migrasi sudah di Pre-Deploy) |
 
 Frontend (Vercel): `VITE_API_BASE_URL=/api/v1`, `VITE_USE_MOCK=false`, `VITE_APP_NAME`.
-Ganti `GANTI-DOMAIN-RAILWAY.up.railway.app` di `frontend/vercel.json` dengan domain Railway.
+Domain Railway di `frontend/vercel.json` adalah `companyprofile-production-376cdca6.up.railway.app`; ubah di sana jika domain berganti.
 
 ## Setelah deploy pertama (sekali, lewat shell service App)
 ```
