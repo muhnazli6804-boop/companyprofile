@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  KeyRound,
   Eye,
   EyeOff,
   CheckCircle2,
   AlertCircle,
   ArrowLeft,
-  ShieldCheck,
   Save,
 } from 'lucide-react';
 import { apiClient } from '@/lib/api-client';

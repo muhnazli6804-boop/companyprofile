@@ -11,10 +11,7 @@ import {
   Clock,
   AlertTriangle,
   FileEdit,
-  Save,
-  Send,
   X,
-  Sparkles,
 } from 'lucide-react';
 import { staffStore, type WebsiteContentItem, type PublicationStatus } from '../services/staffContentStore';
 import { Button } from '@/components/ui/Button';

@@ -7,7 +7,7 @@
 
 import { apiClient } from '@/lib/api-client';
 
-export type PublicationStatus = 'draft' | 'pending' | 'revision' | 'published' | 'rejected';
+export type PublicationStatus = 'draft' | 'pending' | 'revision' | 'published' | 'rejected' | 'archived';
 
 export interface StaffNewsItem {
   id: number;

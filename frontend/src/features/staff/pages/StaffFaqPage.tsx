@@ -1,15 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import {
-  HelpCircle,
   Plus,
   Edit,
   Trash2,
   ChevronDown,
   ChevronUp,
-  CheckCircle2,
-  Clock,
-  AlertTriangle,
-  FileEdit,
   X,
   Search,
 } from 'lucide-react';

@@ -13,11 +13,10 @@ import {
   Phone,
   MapPin,
   ChevronRight,
-  AlertCircle,
 } from 'lucide-react';
 
 export const PrivacyPolicyPage: React.FC = () => {
-  const { data: pageData, isLoading } = usePublicPage('kebijakan-privasi');
+  const { data: pageData } = usePublicPage('kebijakan-privasi');
   const { data: settings } = usePublicSettings();
 
   const lastUpdated = pageData?.updated_at

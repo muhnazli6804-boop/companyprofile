@@ -17,6 +17,7 @@ export interface StatusUpdateModalProps {
   allowedStatuses: StatusOption[];
   applicantName: string;
   isLoading?: boolean;
+  type?: string; // dikirim pemanggil, tidak dipakai (bug lama)
 }
 
 export const StatusUpdateModal: React.FC<StatusUpdateModalProps> = ({

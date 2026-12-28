@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams, Link, useNavigate } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import {
   Send,
   FileEdit,
@@ -11,7 +11,6 @@ import {
   RotateCcw,
   ExternalLink,
   MessageSquare,
-  Eye,
   X,
   History,
 } from 'lucide-react';
@@ -20,11 +19,10 @@ import { Button } from '@/components/ui/Button';
 
 export const StaffPublicationsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const navigate = useNavigate();
   const activeStatusFilter = searchParams.get('status') || 'all';
 
   const [newsList, setNewsList] = useState<StaffNewsItem[]>([]);
-  const [selectedItemForResubmit, setSelectedItemForResubmit] = useState<StaffNewsItem | null>(null);
+  const [, setSelectedItemForResubmit] = useState<StaffNewsItem | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   const loadData = () => {

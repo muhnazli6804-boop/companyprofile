@@ -5,11 +5,13 @@ import { ChevronRight } from 'lucide-react';
 export interface BreadcrumbItem {
   label: string;
   href?: string;
+  to?: string; // dipakai CmsPage/MessagesPage, tidak dirender (bug lama)
 }
 
 export interface AdminPageHeaderProps {
   title: string;
   subtitle?: string;
+  description?: string; // dikirim CmsPage/MessagesPage, tidak dirender (bug lama)
   actions?: React.ReactNode;
   breadcrumbs?: BreadcrumbItem[];
 }

@@ -7,12 +7,7 @@ import {
   Globe,
   Eye,
   Sparkles,
-  Upload,
-  Image as ImageIcon,
-  Tag,
-  Search,
   X,
-  CheckCircle2,
   AlertTriangle,
 } from 'lucide-react';
 import { staffStore, type StaffNewsItem, type PublicationStatus } from '../services/staffContentStore';
@@ -44,7 +39,7 @@ export const StaffNewsFormPage: React.FC = () => {
 
   // Preview Modal
   const [previewOpen, setPreviewOpen] = useState(false);
-  const [saveSuccess, setSaveSuccess] = useState(false);
+  const [, setSaveSuccess] = useState(false);
 
   // Set default author from current logged in user
   useEffect(() => {

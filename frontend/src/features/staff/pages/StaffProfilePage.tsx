@@ -7,7 +7,6 @@ import {
   Phone,
   Briefcase,
   Building2,
-  ShieldCheck,
   KeyRound,
   Camera,
   CheckCircle2,

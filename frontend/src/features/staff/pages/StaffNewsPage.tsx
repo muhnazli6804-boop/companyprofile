@@ -15,7 +15,6 @@ import {
   Calendar,
   User,
   Tag,
-  ExternalLink,
   ChevronLeft,
   ChevronRight,
   X,

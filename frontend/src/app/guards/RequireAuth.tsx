@@ -46,7 +46,7 @@ export const RequireAuth: React.FC = () => {
     }
   }
 
-  if (!data && !isLoading && !isFetching) {
+  if (!data) {
     // Jika tidak ada data dan tidak sedang loading, arahkan ke login tanpa menghapus token bila bukan 401
     const returnTo = encodeURIComponent(location.pathname + location.search);
     return <Navigate to={`/masuk?returnTo=${returnTo}`} replace />;

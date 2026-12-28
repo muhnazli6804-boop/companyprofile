@@ -1,7 +1,7 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
-import { ShieldCheck, Users, Award } from 'lucide-react';
+import { ShieldCheck, Award } from 'lucide-react';
 
 interface OrgMember {
   id: number;
@@ -144,7 +144,7 @@ export const OrganizationSection: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
-              {orgMembers.map((member) => (
+              {orgMembers?.map((member) => (
                 <div
                   key={member.id}
                   className="bg-white rounded-card border border-navy/10 p-6 flex flex-col justify-between shadow-2xs hover:shadow-xs transition-shadow duration-200"

@@ -13,8 +13,8 @@ interface DocumentUploaderProps {
     id: number;
     original_name: string;
     size_bytes: number;
-    verification_status?: string;
-    verification_note?: string;
+    verification_status?: string | null;
+    verification_note?: string | null;
   } | null;
   onUpload: (file: File, documentType: string) => Promise<void>;
   onDelete?: (documentId: number) => Promise<void>;

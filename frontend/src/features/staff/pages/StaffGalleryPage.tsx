@@ -7,12 +7,7 @@ import {
   Trash2,
   Eye,
   Calendar,
-  CheckCircle2,
-  Clock,
-  AlertTriangle,
-  FileEdit,
   X,
-  ExternalLink,
 } from 'lucide-react';
 import { staffStore, type GalleryItem, type PublicationStatus } from '../services/staffContentStore';
 import { Button } from '@/components/ui/Button';
